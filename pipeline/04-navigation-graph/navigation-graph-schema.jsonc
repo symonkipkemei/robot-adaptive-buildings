@@ -1,0 +1,148 @@
+{
+  "graph":       "Step 04 navigation graph: where a body can stand and move in a building, and which links each robot type can use",
+  "version":     "v1, 2026-12-06: the hybrid graph (medial axis + each room's grid, on the scope), four substeps",
+  "described_in": "docs/04-navigation-graph.md",
+  "file_format": "graph_file.py (Graph: node(), edge())",
+  "conventions": {
+    "form":     "a labelled property graph stored as two lists: nodes and links are rows of fixed fields (node_fields, edge_fields); a node's id is its index in nodes",
+    "kinds":    "every node and every link has a kind; the attributes are the same fields for every kind, None where they don't apply",
+    "sizes":    "no robot size is in the graph: each link stores what was measured (clearance, rise) and 04d marks per robot type",
+    "units":    "SI: metres; heights are absolute z, like the knowledge graph's floorLevel",
+    "rounding": "x, y, z, length, clearance and rise are rounded to 0.1 mm (graph_file.DIGITS), every node and link alike",
+    "unknown":  "a field that doesn't apply is None (JSON null), never 0",
+    "ids":      "room, door and stair ids are the knowledge graph's (03): R30 is bot:Space R30, D1009 is elt:Door D1009, #505 is elt:Stair #505",
+    "substeps": {
+      "04a": "build: 04a-build/<case>/graphs/building.json, each level's graph, not yet joined",
+      "04b": "label: 04b-label/<case>/graphs/building.json, each node's room",
+      "04c": "connect: 04c-connect/<case>/graphs/building.json, the building graph every later step reads",
+      "04d": "classify: 04d-classify/<case>/class-network.json, per robot type and link, usable or why not"
+    }
+  },
+
+  "node_fields": {
+    "x":      { "type": "number (m)", "by": "04a", "example": 4.1705 },       // node 0, Building A: a medial-axis point in R30
+    "y":      { "type": "number (m)", "by": "04a", "example": 1.8088 },
+    "z":      { "type": "number (m)", "by": "04a", "example": -0.4699 },      // the level's floor height (Level 1's lowest level)
+    "storey": { "type": "string",     "by": "04a", "example": "123" },        // the IFC storey's id, not its name: 123 is Level 1 (bot:Storey)
+    "kind":   { "type": "floor | grid | tread | landing | door", "by": "04a, 04c", "example": "floor" },
+    "group":  { "type": "string",     "by": "04c", "example": "33266" },      // the flight a tread or landing belongs to (stair #505); "" for the rest
+    "room":   { "type": "string | None", "by": "04b, 04c", "example": "R30" },   // the room the node stands in (bot:Space); None in a doorway, outdoors, on a seam
+    "door":   { "type": "string | None", "by": "04c", "example": "D1009" }     // only on a door node: the door it stands in (elt:Door)
+  },
+
+  "nodes": {
+    "floor": {
+      "by":      "04a 03_medial",
+      "means":   "a point of the medial axis: equally far from two walls, the line through the middle of every space. Always connected, through every doorway at its narrowest point; steps, stairs, door nodes, the street and lifts join only these",
+      "example": [4.1705, 1.8088, -0.4699, "123", "floor", "", "R30", null]   // node 0, Building A
+    },
+    "grid": {
+      "by":      "04a 04_grid",
+      "means":   "a point of one room's own grid: spacing = the room's width / 8 (0.0625-0.5 m), rows centred. None in a doorway. A robot stands off the medial axis here, beside another",
+      "example": [4.1339, 1.7427, -0.4699, "123", "grid", "", "R30", null]    // node 1233, Building A
+    },
+    "tread": {
+      "by":      "04c 02_stairs",
+      "means":   "one step of a stair: where a robot stands on it, in its free part",
+      "example": [25.347, 4.7756, 0.5832, "123", "tread", "33266", "R183", null]   // node 21790, Building A, first tread of stair #505
+    },
+    "landing": {
+      "by":      "04c 02_stairs",
+      "means":   "a stair's landing, between two flights or at the top",
+      "example": [25.9025, 3.9103, 2.8321, "123", "landing", "33266", "R198", null]   // node 21814, Building A
+    },
+    "door": {
+      "by":      "04c 03_doors",
+      "means":   "one per door the medial axis crosses, on that medial link, at its point nearest the door's centre; every route between two rooms passes it, so closing the door removes it",
+      "example": [5.6637, 3.4681, -0.4699, "123", "door", "", null, "D1009"]   // node 22010, Building A
+    }
+  },
+
+  "edge_fields": {
+    "a":         { "type": "integer (node id)", "by": "04a, 04c", "example": 61 },
+    "b":         { "type": "integer (node id)", "by": "04a, 04c", "example": 22010 },
+    "length":    { "type": "number (m)", "by": "04a, 04c", "example": 0.0313 },   // in 3D, from the two nodes
+    "kind":      { "type": "floor | grid | stitch | step | stair | lift", "by": "04a, 04c", "example": "floor" },
+    "clearance": { "type": "number (m)", "by": "04a, 04c", "example": 0.4191 },   // half the free width along the link, its least value, measured to the free floor's walls; a robot fits if clearance >= width / 2 + 0.05
+    "rise":      { "type": "number (m)", "by": "04a, 04c", "example": 0.0 },      // the height it climbs, without its sign (up and down read the same)
+    "door":      { "type": "string | None", "by": "04c", "example": "D1009" },  // the door the link passes (elt:Door); only medial links (floor, step, stair) and street links carry one
+    "lift":      { "type": "integer | None", "by": "04c", "example": null }       // the lift's index in "lifts", on lift links only
+  },
+
+  "edges": {
+    "floor": {
+      "by":      "04a 03_medial",
+      "means":   "a piece of the medial axis",
+      "joins":   "floor → floor (or → door, once 04c splits it)",
+      "example": [61, 22010, 0.0313, "floor", 0.4191, 0.0, "D1009", null]   // edge 62, Building A: half of the medial link through door D1009
+    },
+    "grid": {
+      "by":      "04a 04_grid",
+      "means":   "neighbouring points of one room's grid, up to 1.5 spacings apart (a diagonal); never from one room's grid to another's",
+      "joins":   "grid → grid, same room's grid (at an open boundary its outer 0.05 m can carry the next room's label: Building B 68 links, Building A 52)",
+      "example": [1233, 1234, 0.1284, "grid", 0.003, 0.0, null, null]   // edge 1231, Building A: a grid link right by a wall
+    },
+    "stitch": {
+      "by":      "04a 05_stitch",
+      "means":   "a grid point within half its spacing of the medial axis, joined to the nearest medial-axis point: where a robot leaves a room's grid for the medial axis",
+      "joins":   "grid → floor",
+      "example": [1233, 3, 0.0233, "stitch", 0.003, 0.0, null, null]   // edge 6213, Building A
+    },
+    "step": {
+      "by":      "04c 01_steps, 04c 04_street",
+      "means":   "a change of level: between two split levels of one storey (rise up to 0.5 m), or the street link from an entrance's approach point to its door node (rise: 02a's step at the threshold)",
+      "joins":   "floor → floor (split levels); the approach point's node (floor, tread or landing outdoors) → door, or → floor where the door has no node (street)",
+      "example": [2738, 6141, 0.2092, "step", 2.0851, 0.0762, null, null]   // edge 57877, Building A: Level 1 at z 0.368 to z 0.445
+    },
+    "stair": {
+      "by":      "04c 02_stairs",
+      "means":   "one tread or landing to the next, up a flight (clearance: half the flight's clear width), or a flight's foot or top to the widest medial-axis point within 0.75 m",
+      "joins":   "tread | landing → tread | landing; tread | landing → floor; → door where a door node splits a stair link (Building A: 2)",
+      "example": [21790, 21791, 0.1033, "stair", 0.5152, 0.0508, null, null]   // edge 57878, Building A, stair #505
+    },
+    "lift": {
+      "by":      "04c 05_lifts",
+      "means":   "between two stops of one lift, every pair; a stop is the medial-axis point nearest the lift door that the widest robot type fits. Clearance 9.0 stands for no limit: the car is judged by the knowledge graph (L1-L8)",
+      "joins":   "floor → floor, on different storeys",
+      "example": [79, 1135, 2.9, "lift", 9.0, 2.9, null, 0]   // edge 11172, Building B, lift 1 (Building A has none)
+    }
+  },
+
+  "graph_fields": {
+    "graph_kind":   { "by": "04a", "example": "hybrid" },
+    "margin":       { "by": "04a", "example": null },              // no robot margin in the graph: 04d applies 00's
+    "medial_edges": { "by": "04c", "example": 58245 },             // links from this index on are the street's and the lifts'
+    "door_nodes":   { "by": "04c", "type": "{door: {node, links}}", "example": { "D1009": { "node": 22010, "links": 10 } } },   // links: how many links were labelled with the door
+    "approach":     { "by": "04c", "type": "{door: node}", "example": { "D1004-1": 3418 } },   // each entrance's and fire escape's approach point (02a), as the outdoor node it joins
+    "entrances":    { "by": "04c", "type": "[door]", "example": ["D1020", "D1004-1"] },
+    "lifts":        { "by": "04c", "type": "[{name, x, y, stops, zs, doors}]",
+                      "example": [{ "name": "lift 1", "x": -1.2157, "y": 0.4583, "stops": [79, 1135, 2337, 3605], "zs": [0.0, 2.9, 5.8, 8.7], "doors": ["D1024", "D1001", "D1003", "D1016"] }] },   // Building B
+    // 04a and 04b only, for 04c: taken out of the graph once it is joined
+    "levels":       { "by": "04a", "type": "[{z, storey, axis: [node], scope: [GeoJSON polygon]}]" },   // every level in order; axis: its medial-axis nodes (what steps and stairs may join)
+    "stair_faces":  { "by": "04a", "type": "[{z, storey, kind, group, outline: GeoJSON polygon, at: [x, y]}]",
+                      "example": { "z": 0.1706, "storey": "24", "kind": "tread", "group": "6636", "at": [1.2114, 5.7452] } }   // Building B; at: where a robot stands on it
+  },
+
+  "class_network": {
+    "by":        "04d (01_limits, then 02_passage), in 04d-classify/<case>/class-network.json, beside the graph, never in it",
+    "classes":   { "type": "{short: robot type id}", "example": { "C1": "robot.c1" } },   // rr:RobotType
+    "network":   { "type": "{class: [cause index per link, -1 usable]}", "example": { "C1": [0, 0, 1] } },   // one entry per link, in the graph's link order
+    "causes":    { "type": "[{text, element, feature, kind}]",
+                   "example": [{ "text": "passage 0.14 m < 0.61 m", "element": null, "feature": null, "kind": "body" }] },   // kind: body (step 1: body, stairs, step, lift) or passage (step 2: an rr:Feature failed on the element)
+    "stair_of":  { "type": "{link: stair ref}", "example": { "57878": "#505" } },   // the knowledge graph's stair each stair link belongs to
+    "doorstep":  { "type": "{door: {class: [{feature, value, expected}]}}",
+                   "example": { "D1006": { "C2": [{ "feature": "D2", "value": 1.1, "expected": ">= 1.260 m" }] } } },   // applied only when the door is the destination
+    "joins":     { "type": "{rooms: {in_kg, on_graph, missing}, doors: {…}}" }   // which of the knowledge graph's rooms and doors the graph reaches, by id
+  },
+
+  "rules": [
+    "a grid link joins two points of the same room's grid (its lattice, not its room label); a robot changes room only on the medial axis",
+    "no grid point stands in a doorway: only medial links (floor, step, stair) pass a door, and every route between two rooms passes the door node",
+    "a door node splits one medial link in two along the same line: no bend, no length added, both halves with the link's clearance",
+    "steps, stairs, door nodes, the street and lift stops join medial-axis nodes (kind floor) only, never grid points",
+    "every link carries its own clearance and rise, so one graph serves every robot type: a robot of width w fits a link where 2 × clearance >= w + 2 × 0.05 m",
+    "a link's rise has no sign: a step is the same up and down",
+    "a door node's door field and its links' door fields name the same door; a node in a doorway has room None",
+    "the class network lists one cause per link in the graph's own link order, so it is read with the graph it was built from"
+  ]
+}

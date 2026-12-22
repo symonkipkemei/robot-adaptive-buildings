@@ -1,0 +1,600 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "robot-classes.schema.json",
+ "title": "00 robot-classes.json: the robot classes every later step reads",
+ "description": "DRAFT (2026-11-15), not yet what robot_classes.py writes. Each class has two parts. Properties describe the class: its body, how it moves, how it deals with lifts and doors; 07's graphs and 12's agents read them. Features are its entries for the O2 building features: one for every feature, grouped by the framework's groups (Horizontal movement, Vertical movement, ...) and keyed by id, each with the class's own limit, basis and source. The feature itself (name, why, image, unit, and its fit rule: the comparison and the class property it is made from) is defined once, in the O2 features catalogue; each entry carries a copy of its name and comparison (op) so the file reads on its own, written by step 00 from the catalogue and never edited here. Every property and every entry carries its basis and its source, so a result can be traced to the robots, the standard or the definition behind it. Lengths in metres, speeds in m/s, slopes as rise over run.",
+ "type": "object",
+ "required": [
+  "catalogue",
+  "features",
+  "margin",
+  "base",
+  "classes"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "catalogue": {
+   "type": "object",
+   "required": [
+    "file",
+    "version",
+    "date"
+   ],
+   "additionalProperties": false,
+   "description": "The robot catalogue the classes are computed from (O1 §3).",
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string",
+     "format": "date"
+    }
+   }
+  },
+  "features": {
+   "type": "object",
+   "required": [
+    "file",
+    "version"
+   ],
+   "additionalProperties": false,
+   "description": "The O2 features catalogue the entries refer to: built from the framework's §2, where each feature, and its fit rule, is defined once.",
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    }
+   }
+  },
+  "margin": {
+   "$ref": "#/$defs/measure",
+   "description": "The side margin each side of a body (O1 §4.5): a width threshold is width + 2 x margin; 07's clearance is width / 2 + margin."
+  },
+  "base": {
+   "type": "object",
+   "description": "The fallback a class inherits for a feature with a fit rule when its own robots give no value: a published standard's minimum, only where the standard's body (a wheelchair) stands in for a robot's. One entry per feature with a fit rule. A null limit means no standard stands in (door height: ADA's 80 in is a standing person's).",
+   "propertyNames": {
+    "$ref": "#/$defs/feature_id"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/base_threshold"
+   }
+  },
+  "classes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/class"
+   },
+   "description": "The probe first, then C1 to C7."
+  }
+ },
+ "$defs": {
+  "feature_id": {
+   "type": "string",
+   "pattern": "^[A-Z][0-9]+$",
+   "description": "An O2 feature id: D1, I1, S1."
+  },
+  "source": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Where the value comes from, in words a reader can check: 'median of 2 of 8 C3 robots (catalogue v1.1)', 'ADA 2010 Standards §405.2'."
+  },
+  "measure": {
+   "type": "object",
+   "required": [
+    "value",
+    "unit",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "number"
+    },
+    "unit": {
+     "enum": [
+      "m",
+      "m/s",
+      "slope"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    }
+   }
+  },
+  "property_basis": {
+   "enum": [
+    "robot",
+    "standard",
+    "definition",
+    "assumed",
+    "setting",
+    "unknown"
+   ],
+   "description": "robot: from the class's robots in the catalogue. standard: set from a published standard (Park & Park's 20 mm step for wheeled classes). definition: what the class is, by O1 §2 (climbs stairs, lift access). assumed: no source yet, an assumption that needs one (C6's riser, C3-C7's 1.0 m/s). setting: a pipeline setting, not a robot (the probe). unknown: none of the class's robots publishes it."
+  },
+  "number_property": {
+   "type": "object",
+   "required": [
+    "value",
+    "unit",
+    "basis",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Null only when basis is unknown."
+    },
+    "unit": {
+     "enum": [
+      "m",
+      "m/s",
+      "slope",
+      "N"
+     ]
+    },
+    "basis": {
+     "$ref": "#/$defs/property_basis"
+    },
+    "robots": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "How many of the class's robots publish it, when basis is robot."
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    }
+   },
+   "if": {
+    "properties": {
+     "basis": {
+      "const": "unknown"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "value": {
+      "type": "null"
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "flag_property": {
+   "type": "object",
+   "required": [
+    "value",
+    "basis",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "Null only when basis is unknown."
+    },
+    "basis": {
+     "$ref": "#/$defs/property_basis"
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    }
+   }
+  },
+  "choice_property": {
+   "type": "object",
+   "required": [
+    "value",
+    "basis",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "basis": {
+     "$ref": "#/$defs/property_basis"
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    }
+   }
+  },
+  "properties": {
+   "type": "object",
+   "description": "What the class is: its body, how it moves, how it deals with lifts and doors.",
+   "required": [
+    "width",
+    "depth",
+    "height",
+    "speed",
+    "max_step",
+    "max_riser",
+    "max_slope",
+    "max_gap",
+    "push_force",
+    "turning_diameter",
+    "climbs_stairs",
+    "lift_access",
+    "door_access",
+    "min_tread",
+    "detects_glass"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "width": {
+     "$ref": "#/$defs/number_property",
+     "description": "Body width, from above. 07: clearance = width / 2 + margin."
+    },
+    "depth": {
+     "$ref": "#/$defs/number_property",
+     "description": "Body depth, front to back."
+    },
+    "height": {
+     "$ref": "#/$defs/number_property",
+     "description": "Body height."
+    },
+    "speed": {
+     "$ref": "#/$defs/number_property",
+     "description": "Indoor travel speed. 12's agents."
+    },
+    "max_step": {
+     "$ref": "#/$defs/number_property",
+     "description": "The highest level change it crosses without a stair. 07: maxStepHeight."
+    },
+    "max_riser": {
+     "$ref": "#/$defs/number_property",
+     "description": "The highest stair riser it climbs; 0 for a class that doesn't climb."
+    },
+    "max_slope": {
+     "$ref": "#/$defs/number_property",
+     "description": "The steepest slope it climbs, rise over run."
+    },
+    "max_gap": {
+     "$ref": "#/$defs/number_property",
+     "description": "The widest floor gap it crosses: a joint, a grating, the gap at a lift door."
+    },
+    "push_force": {
+     "$ref": "#/$defs/number_property",
+     "description": "The force it can push a door with, N (an arm's). No robot in the catalogue publishes one."
+    },
+    "turning_diameter": {
+     "$ref": "#/$defs/number_property",
+     "description": "The circle it needs to turn on the spot: no robot publishes one, so derived from the footprint, √(width² + depth²)."
+    },
+    "climbs_stairs": {
+     "$ref": "#/$defs/flag_property"
+    },
+    "lift_access": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/choice_property"
+      },
+      {
+       "properties": {
+        "value": {
+         "enum": [
+          "none",
+          "buttons",
+          "api"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "How it uses a lift: not at all, by pressing buttons, or through the lift's API."
+    },
+    "door_access": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/choice_property"
+      },
+      {
+       "properties": {
+        "value": {
+         "enum": [
+          "open_only",
+          "manual",
+          "api"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "How it gets through a door: only an open one, by opening it (an arm), or through the door's API."
+    },
+    "min_tread": {
+     "$ref": "#/$defs/number_property",
+     "description": "The shallowest stair tread it climbs. No robot catalogue field holds it yet."
+    },
+    "detects_glass": {
+     "$ref": "#/$defs/flag_property",
+     "description": "Whether its sensors detect glass (catalogue; only C2's robots publish it)."
+    }
+   }
+  },
+  "threshold_basis": {
+   "enum": [
+    "robot",
+    "standard",
+    "definition",
+    "n/a",
+    "unknown",
+    "missing"
+   ],
+   "description": "robot: from a property whose basis is robot. standard: from the base, or from a property set from a standard or assumed. definition: an ability rule's lists, from the class's definition (its door access). n/a: the feature doesn't apply to the class (a stair, for a class that doesn't climb); 06d judges it N/A for the class. unknown: the feature has a fit rule, but neither the class nor the base has a value; 06d leaves it untested for the class. missing: the feature has no fit rule yet; the framework hasn't said what a robot must meet."
+  },
+  "threshold": {
+   "type": "object",
+   "required": [
+    "name",
+    "op",
+    "limit",
+    "basis",
+    "source"
+   ],
+   "additionalProperties": false,
+   "description": "A class's entry for one O2 feature. name and op are copies from the catalogue; limit, basis and source are the class's own.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "The feature's parameter, copied from the O2 catalogue: 'Door clear width (m)'."
+    },
+    "op": {
+     "enum": [
+      ">=",
+      "<=",
+      "in",
+      null
+     ],
+     "description": "The comparison, from the feature's fit rule: a measure passes when its value is >= or <= the limit; an ability ('in') when the element's kind is in the limit's passes, fails when in its fails, and is untested otherwise. Null when the feature has no fit rule (basis missing)."
+    },
+    "plus": {
+     "enum": [
+      "swing",
+      null
+     ],
+     "description": "What 06d adds per element before comparing: a door's swing. Present only for a feature whose rule has one; null for a class the rule's swing doesn't apply to (D2's swing is for classes that open doors themselves)."
+    },
+    "limit": {
+     "description": "A number for a measure rule; for an ability rule, the kinds of element the class passes and fails. Null exactly when basis is n/a, unknown or missing.",
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "required": [
+        "passes",
+        "fails"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "passes": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "fails": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "basis": {
+     "$ref": "#/$defs/threshold_basis"
+    },
+    "source": {
+     "$ref": "#/$defs/source",
+     "description": "How the limit was made and from what: 'width 0.57 + 2 x 0.05 m margin: median of 2 of 8 C3 robots'."
+    }
+   },
+   "if": {
+    "properties": {
+     "basis": {
+      "enum": [
+       "n/a",
+       "unknown",
+       "missing"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "limit": {
+      "type": "null"
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "limit": {
+      "type": [
+       "number",
+       "object"
+      ]
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "basis": {
+        "const": "missing"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "op": {
+        "type": "null"
+       }
+      }
+     },
+     "else": {
+      "properties": {
+       "op": {
+        "enum": [
+         ">=",
+         "<=",
+         "in"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "in"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "limit": {
+        "type": [
+         "object",
+         "null"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "base_threshold": {
+   "type": "object",
+   "required": [
+    "limit",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "limit": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Null where no standard stands in for a robot."
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    }
+   }
+  },
+  "class": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "label",
+    "properties"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^(probe|robot\\.c[1-9])$"
+    },
+    "kind": {
+     "enum": [
+      "robot",
+      "probe"
+     ],
+     "description": "probe: not a robot, the building with no body and generous limits, against which every robot's failures are explained."
+    },
+    "label": {
+     "type": "string",
+     "description": "'C3 wheeled with arm'."
+    },
+    "robots": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "How many catalogue robots the class rests on."
+    },
+    "properties": {
+     "$ref": "#/$defs/properties"
+    },
+    "features": {
+     "type": "object",
+     "description": "One entry for every feature in the O2 catalogue, grouped by its group (building features: 2.1–2.5; network features: Routes, Interaction) and ordered as the catalogue orders them: the same groups and keys in every robot class, so the tables line up.",
+     "propertyNames": {
+      "enum": [
+       "Horizontal movement",
+       "Vertical movement",
+       "Entrances and access",
+       "Surfaces and finishes",
+       "Services",
+       "Routes",
+       "Interaction"
+      ]
+     },
+     "additionalProperties": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/feature_id"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/threshold"
+      }
+     }
+    }
+   },
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "robot"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "robots",
+     "features"
+    ]
+   },
+   "else": {
+    "not": {
+     "required": [
+      "features"
+     ]
+    }
+   }
+  }
+ }
+}

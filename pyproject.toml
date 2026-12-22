@@ -1,0 +1,21 @@
+[project]
+name = "robot-adaptive-buildings"
+version = "0.1.0"
+description = "Send robot types through a building's IFC model on three graphs and report how ready each front door is for each type."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "ifcopenshell==0.8.3",
+    "topologicpy==0.9.89",
+    "topologic-core==8.0.4",
+    "shapely==2.1.2",
+    "networkx==3.6.1",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "matplotlib==3.11.2",
+    "rdflib==7.6.0",
+    "jsonschema==4.26.0",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,692 @@
+{
+ "catalogue": {
+  "file": "robot-catalogue.json",
+  "version": "1.1",
+  "date": "2026-11-09"
+ },
+ "features": {
+  "file": "building-features-catalogue.json",
+  "version": "v1.25"
+ },
+ "margin": {
+  "value": 0.05,
+  "unit": "m",
+  "source": "O1 §4.5: side margin each side of the body; clearance = width / 2 + margin"
+ },
+ "base": {
+  "D1": {
+   "limit": 0.815,
+   "source": "ADA 2010 Standards §404.2.3: door clear width 32 in (a wheelchair)"
+  },
+  "D2": {
+   "limit": 1.22,
+   "source": "ADA 2010 Standards §404.2.4: 48 in in front of a door, front approach, push side (a wheelchair); the swing on the pull side"
+  },
+  "P2": {
+   "limit": 1.525,
+   "source": "ADA 2010 Standards §304.3.1: a turning circle 60 in across (a wheelchair), at a door or a dead end"
+  },
+  "P1": {
+   "limit": 0.915,
+   "source": "ADA 2010 Standards §403.5.1: accessible route clear width 36 in"
+  },
+  "I4": {
+   "limit": 0.915,
+   "source": "ADA 2010 Standards §403.5.1: accessible route clear width 36 in, what furniture must leave"
+  },
+  "L3": {
+   "limit": 1.525,
+   "source": "ADA 2010 Standards §304.3.1: a turning circle 60 in across (a wheelchair)"
+  },
+  "E4": {
+   "limit": 1.22,
+   "source": "ADA 2010 Standards §404.2.4: 48 in in front of a door, front approach, push side (a wheelchair)"
+  },
+  "M2": {
+   "limit": 0.05,
+   "source": "ADA 2010 Standards §403.3: walking surface running slope 1:20 (a wheelchair)"
+  },
+  "F5": {
+   "limit": 0.006,
+   "source": "ADA 2010 Standards §303.2: a level change up to 1/4 in needs no bevel"
+  },
+  "S2": {
+   "limit": null,
+   "source": "no standard stands in for a robot"
+  },
+  "D6": {
+   "limit": 22.2,
+   "source": "ADA 2010 Standards §404.2.9: an interior door opens with at most 5 lbf, 22.2 N (fire and exterior doors exempt)"
+  },
+  "L5": {
+   "limit": 0.03,
+   "source": "O2 L5: gap between landing and car ≤ 30 mm (robot standard and human code)"
+  },
+  "F2": {
+   "limit": 0.01,
+   "source": "Park & Park (2026): grout and joints ≤ 10 mm"
+  },
+  "F4": {
+   "limit": 0.013,
+   "source": "ADA 2010 Standards §302.3: floor openings pass no 1/2 in sphere"
+  },
+  "P5": {
+   "limit": null,
+   "source": "no standard stands in for a robot"
+  },
+  "S4": {
+   "limit": null,
+   "source": "no standard stands in for a robot"
+  },
+  "S7": {
+   "limit": null,
+   "source": "no standard stands in for a robot"
+  },
+  "I1": {
+   "limit": 0.915,
+   "source": "ADA 2010 Standards §403.5.1: accessible route clear width 36 in"
+  },
+  "L2": {
+   "limit": 0.915,
+   "source": "ADA 2010 Standards §407.3.6: lift door clear width 36 in"
+  },
+  "D3": {
+   "limit": 1.22,
+   "source": "ADA 2010 Standards §404.2.6: 48 in between two doors in series, plus the door's swing"
+  },
+  "P3": {
+   "limit": 0.013,
+   "source": "ADA 2010 Standards §404.2.5: threshold 1/2 in"
+  },
+  "P4": {
+   "limit": 0.006,
+   "source": "ADA 2010 Standards §303.2: a level change up to 1/4 in needs no bevel"
+  },
+  "S1": {
+   "limit": 0.196,
+   "source": "IRC R311.7.5.1: riser 196 mm, any stair a US home may have (a climbing robot assumed to climb it)"
+  },
+  "M1": {
+   "limit": 0.083,
+   "source": "ADA 2010 Standards §405.2: ramp slope 1:12 (a wheelchair)"
+  },
+  "P6": {
+   "limit": null,
+   "source": "no standard stands in for a robot"
+  }
+ },
+ "classes": [
+  {
+   "id": "robot.c3",
+   "kind": "robot",
+   "label": "C3 wheeled with arm",
+   "robots": 8,
+   "properties": {
+    "width": {
+     "value": 0.57,
+     "unit": "m",
+     "basis": "robot",
+     "source": "median of 2 of 8 C3 robots (catalogue v1.1)"
+    },
+    "depth": {
+     "value": 0.56,
+     "unit": "m",
+     "basis": "robot",
+     "source": "median of 2 of 8 C3 robots (catalogue v1.1)"
+    },
+    "height": {
+     "value": 1.48,
+     "unit": "m",
+     "basis": "robot",
+     "source": "median of 2 of 8 C3 robots (catalogue v1.1)"
+    },
+    "speed": {
+     "value": 1.0,
+     "unit": "m/s",
+     "basis": "assumed",
+     "source": "unsourced prototype value; catalogue median is 1.55 m/s"
+    },
+    "max_step": {
+     "value": 0.02,
+     "unit": "m",
+     "basis": "standard",
+     "source": "Park & Park (2026): robot threshold <= 20 mm"
+    },
+    "max_riser": {
+     "value": 0.0,
+     "unit": "m",
+     "basis": "definition",
+     "source": "does not climb stairs"
+    },
+    "max_slope": {
+     "value": null,
+     "unit": "slope",
+     "basis": "unknown",
+     "source": "none of 8 C3 robots publishes a slope"
+    },
+    "max_gap": {
+     "value": null,
+     "unit": "m",
+     "basis": "unknown",
+     "source": "none of 8 C3 robots publishes a gap"
+    },
+    "push_force": {
+     "value": null,
+     "unit": "N",
+     "basis": "unknown",
+     "source": "none of 8 C3 robots publishes a push force"
+    },
+    "turning_diameter": {
+     "value": 0.8,
+     "unit": "m",
+     "basis": "robot",
+     "source": "derived from the footprint, √(width² + depth²) = √(0.57² + 0.56²): turning on the spot, assumed; no robot publishes one"
+    },
+    "min_tread": {
+     "value": null,
+     "unit": "m",
+     "basis": "unknown",
+     "source": "does not climb stairs"
+    },
+    "climbs_stairs": {
+     "value": false,
+     "basis": "definition",
+     "source": "class definition (O1 §2)"
+    },
+    "lift_access": {
+     "value": "buttons",
+     "basis": "definition",
+     "source": "class definition (O1 §2)"
+    },
+    "door_access": {
+     "value": "manual",
+     "basis": "definition",
+     "source": "class definition (O1 §2)"
+    },
+    "detects_glass": {
+     "value": null,
+     "basis": "unknown",
+     "source": "none of 8 C3 robots publishes whether it detects glass"
+    }
+   },
+   "features": {
+    "Horizontal movement": {
+     "D1": {
+      "name": "Door clear width (m)",
+      "op": ">=",
+      "limit": 0.67,
+      "basis": "robot",
+      "source": "width 0.57 + 2 x 0.05 m margin: median of 2 of 8 C3 robots (catalogue v1.1)"
+     },
+     "D2": {
+      "name": "Clear floor space in front of and behind a door (m)",
+      "op": ">=",
+      "plus": "swing",
+      "limit": 0.61,
+      "basis": "robot",
+      "source": "depth 0.56 + 1 x 0.05 m margin: median of 2 of 8 C3 robots (catalogue v1.1)"
+     },
+     "D3": {
+      "name": "Vestibules: two doors in series, and the space between (m)",
+      "op": ">=",
+      "plus": "swing",
+      "limit": 0.61,
+      "basis": "robot",
+      "source": "depth 0.56 + 1 x 0.05 m margin: median of 2 of 8 C3 robots (catalogue v1.1)"
+     },
+     "D4": {
+      "name": "Pull-side clearance beside the latch (m)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "D5": {
+      "name": "Door operation: opening, manual, automatic, automatic with an API, revolving, fire door",
+      "op": "in",
+      "limit": {
+       "passes": [
+        "opening",
+        "manual",
+        "fire door"
+       ],
+       "fails": [
+        "revolving"
+       ]
+      },
+      "basis": "definition",
+      "source": "door_access manual (class definition (O1 §2)); a kind not listed is untested"
+     },
+     "D6": {
+      "name": "Door opening force (N)",
+      "op": "<=",
+      "limit": 22.2,
+      "basis": "standard",
+      "source": "no class value (none of 8 C3 robots publishes a push force); ADA 2010 Standards §404.2.9: an interior door opens with at most 5 lbf, 22.2 N (fire and exterior doors exempt)"
+     },
+     "D7": {
+      "name": "Door closing time (s)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "P1": {
+      "name": "Access route width (m)",
+      "op": ">=",
+      "limit": 0.67,
+      "basis": "robot",
+      "source": "width 0.57 + 2 x 0.05 m margin: median of 2 of 8 C3 robots (catalogue v1.1)"
+     },
+     "P2": {
+      "name": "Turning space at doors and dead ends",
+      "op": ">=",
+      "limit": 0.9,
+      "basis": "robot",
+      "source": "turning_diameter 0.8 + 2 x 0.05 m margin: derived from the footprint, √(width² + depth²) = √(0.57² + 0.56²): turning on the spot, assumed; no robot publishes one"
+     },
+     "P3": {
+      "name": "Threshold height (mm)",
+      "op": "<=",
+      "limit": 0.02,
+      "basis": "standard",
+      "source": "max_step 0.02: Park & Park (2026): robot threshold <= 20 mm"
+     },
+     "P4": {
+      "name": "Steps within a floor: split levels, single steps",
+      "op": "<=",
+      "limit": 0.02,
+      "basis": "standard",
+      "source": "max_step 0.02: Park & Park (2026): robot threshold <= 20 mm"
+     },
+     "P5": {
+      "name": "Headroom along the route: under stairs, beams, ducts (m)",
+      "op": ">=",
+      "limit": 1.48,
+      "basis": "robot",
+      "source": "height 1.48: median of 2 of 8 C3 robots (catalogue v1.1)"
+     },
+     "P6": {
+      "name": "Door height (m)",
+      "op": ">=",
+      "limit": 1.48,
+      "basis": "robot",
+      "source": "height 1.48: median of 2 of 8 C3 robots (catalogue v1.1)"
+     }
+    },
+    "Vertical movement": {
+     "S1": {
+      "name": "Stair riser height (m)",
+      "op": "<=",
+      "limit": null,
+      "basis": "n/a",
+      "source": "does not climb stairs"
+     },
+     "S2": {
+      "name": "Stair tread length (m)",
+      "op": ">=",
+      "limit": null,
+      "basis": "n/a",
+      "source": "does not climb stairs"
+     },
+     "S3": {
+      "name": "Stair type: straight, quarter-turn, half-turn, spiral",
+      "op": "in",
+      "limit": null,
+      "basis": "n/a",
+      "source": "does not climb stairs"
+     },
+     "S4": {
+      "name": "Stair width and landing size (m)",
+      "op": ">=",
+      "limit": null,
+      "basis": "n/a",
+      "source": "does not climb stairs"
+     },
+     "S5": {
+      "name": "Open risers and nosing",
+      "op": "in",
+      "limit": null,
+      "basis": "n/a",
+      "source": "does not climb stairs"
+     },
+     "S6": {
+      "name": "Varying treads: winders, curved flights",
+      "op": "in",
+      "limit": null,
+      "basis": "n/a",
+      "source": "does not climb stairs"
+     },
+     "S7": {
+      "name": "Door swinging over a stair landing",
+      "op": ">=",
+      "plus": null,
+      "limit": null,
+      "basis": "n/a",
+      "source": "does not climb stairs"
+     },
+     "M1": {
+      "name": "Ramp slope",
+      "op": "<=",
+      "limit": 0.083,
+      "basis": "standard",
+      "source": "no class value (none of 8 C3 robots publishes a slope); ADA 2010 Standards §405.2: ramp slope 1:12 (a wheelchair)"
+     },
+     "M2": {
+      "name": "Floor slope on routes",
+      "op": "<=",
+      "limit": 0.05,
+      "basis": "standard",
+      "source": "no class value (none of 8 C3 robots publishes a slope); ADA 2010 Standards §403.3: walking surface running slope 1:20 (a wheelchair)"
+     },
+     "L1": {
+      "name": "Lift present, and whether it is modelled",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "L2": {
+      "name": "Lift door clear width (m)",
+      "op": ">=",
+      "limit": 0.67,
+      "basis": "robot",
+      "source": "width 0.57 + 2 x 0.05 m margin: median of 2 of 8 C3 robots (catalogue v1.1)"
+     },
+     "L3": {
+      "name": "Clear space in front of the lift (m × m)",
+      "op": ">=",
+      "limit": 0.9,
+      "basis": "robot",
+      "source": "turning_diameter 0.8 + 2 x 0.05 m margin: derived from the footprint, √(width² + depth²) = √(0.57² + 0.56²): turning on the spot, assumed; no robot publishes one"
+     },
+     "L4": {
+      "name": "Lift car interior, W × D (m)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "L5": {
+      "name": "Gap between landing and car (mm)",
+      "op": "<=",
+      "limit": 0.03,
+      "basis": "standard",
+      "source": "no class value (none of 8 C3 robots publishes a gap); O2 L5: gap between landing and car ≤ 30 mm (robot standard and human code)"
+     },
+     "L6": {
+      "name": "Lift lobby width (m)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "L7": {
+      "name": "Lift with an API (share of lifts)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "L8": {
+      "name": "Buttons: lift call, door openers, height and position",
+      "op": "in",
+      "limit": {
+       "passes": [
+        "buttons"
+       ],
+       "fails": []
+      },
+      "basis": "definition",
+      "source": "lift_access buttons (class definition (O1 §2)); a kind not listed is untested"
+     }
+    },
+    "Entrances and access": {
+     "P4": {
+      "name": "Ground outside each entrance modelled",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "E2": {
+      "name": "Access control: card readers, intercoms, fobs",
+      "op": "in",
+      "limit": {
+       "passes": [],
+       "fails": [
+        "access control"
+       ]
+      },
+      "basis": "definition",
+      "source": "door_access manual (class definition (O1 §2)); a kind not listed is untested"
+     },
+     "E3": {
+      "name": "Locked doors, including each building's front door",
+      "op": "in",
+      "limit": {
+       "passes": [],
+       "fails": [
+        "locked"
+       ]
+      },
+      "basis": "definition",
+      "source": "door_access manual (class definition (O1 §2)); a kind not listed is untested"
+     },
+     "E4": {
+      "name": "Space outside each unit door, to wait or leave a parcel (m)",
+      "op": ">=",
+      "plus": "swing",
+      "limit": 0.61,
+      "basis": "robot",
+      "source": "depth 0.56 + 1 x 0.05 m margin: median of 2 of 8 C3 robots (catalogue v1.1)"
+     }
+    },
+    "Surfaces and finishes": {
+     "F1": {
+      "name": "Floor friction",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "F2": {
+      "name": "Grout and joint spacing (mm)",
+      "op": "<=",
+      "limit": 0.01,
+      "basis": "standard",
+      "source": "no class value (none of 8 C3 robots publishes a gap); Park & Park (2026): grout and joints ≤ 10 mm"
+     },
+     "F3": {
+      "name": "Floor finish reflectivity",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "F4": {
+      "name": "Dark floors, gratings and floor drains",
+      "op": "<=",
+      "limit": 0.013,
+      "basis": "standard",
+      "source": "no class value (none of 8 C3 robots publishes a gap); ADA 2010 Standards §302.3: floor openings pass no 1/2 in sphere"
+     },
+     "F5": {
+      "name": "Floor transitions: carpet edges, rugs, material changes",
+      "op": "<=",
+      "limit": 0.02,
+      "basis": "standard",
+      "source": "max_step 0.02: Park & Park (2026): robot threshold <= 20 mm"
+     },
+     "W1": {
+      "name": "Glazing on the route: glass doors, partitions, curtain walls",
+      "op": "in",
+      "limit": null,
+      "basis": "unknown",
+      "source": "none of 8 C3 robots publishes whether it detects glass: every kind untested"
+     },
+     "W2": {
+      "name": "Mirrors and reflective walls",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     }
+    },
+    "Services": {
+     "V1": {
+      "name": "Parcel room, lockers, mailroom",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "V2": {
+      "name": "Robot standby and charging space",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "V3": {
+      "name": "Wireless coverage",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "V4": {
+      "name": "Positioning infrastructure (markers, beacons)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "V5": {
+      "name": "Unit numbering present",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "V6": {
+      "name": "Lighting level",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     }
+    },
+    "Routes": {
+     "N1": {
+      "name": "Units and their front doors",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N2": {
+      "name": "Step-free route to each unit",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N3": {
+      "name": "Number of lifts serving each unit (redundancy)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N4": {
+      "name": "Circulation redundancy: a door, corridor or lift whose loss cuts off units",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N5": {
+      "name": "Entrances and fire escapes: number and role",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N6": {
+      "name": "Units entered from outside (galleries, external stairs)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N7": {
+      "name": "Unsheltered external routes: galleries, external stairs",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N8": {
+      "name": "Unguarded edges and drops beside routes: distance from the route to the edge (m)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N9": {
+      "name": "Flights and turns per storey; floor-to-floor height (m)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "N10": {
+      "name": "Long uniform corridors",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     }
+    },
+    "Interaction": {
+     "I1": {
+      "name": "Corridor effective width (m)",
+      "op": ">=",
+      "limit": 0.67,
+      "basis": "robot",
+      "source": "width 0.57 + 2 x 0.05 m margin: median of 2 of 8 C3 robots (catalogue v1.1)"
+     },
+     "I2": {
+      "name": "Passing width, robot plus person (m)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "I3": {
+      "name": "Width at crossing and waiting zones (m)",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     },
+     "I4": {
+      "name": "Furniture and fittings in circulation space",
+      "op": ">=",
+      "limit": 0.67,
+      "basis": "robot",
+      "source": "width 0.57 + 2 x 0.05 m margin: median of 2 of 8 C3 robots (catalogue v1.1)"
+     },
+     "I5": {
+      "name": "Overhanging elements: tables, shelves, wall cabinets",
+      "op": null,
+      "limit": null,
+      "basis": "missing",
+      "source": "no fit rule defined for this feature yet (O2 §2)"
+     }
+    }
+   }
+  }
+ ]
+}

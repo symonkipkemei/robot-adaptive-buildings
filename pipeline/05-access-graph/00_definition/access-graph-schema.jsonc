@@ -1,0 +1,97 @@
+{
+  "graph":        "Step 05 access graph: how each robot type gets from the street to each flat's front door, and back",
+  "version":      "v4, 2026-12-06: node form, zones and crossing elements are nodes",
+  "described_in": "access-graph-definition.md",
+  "built_by":     "../access_graph_service.py -> 05-access-graph/<case>/access-graph.v4.json",
+  "built_from":   "03 knowledge graph v5 (zones, elements, adjacency, checks); 00 robot types (capabilities); 04c and 04d navigation graph (witnesses, space parts, metres)",
+  "conventions": {
+    "principle": "a node is a zone (site, common space, flat) or an element a robot crosses between zones (door, front door, stair, ramp, lift, opening); a wall is never in the graph",
+    "arcs":      "each zone-element link is two arcs: approach (zone -> element, judged from that side) and leave (element -> zone)",
+    "graph":     "networkx DiGraph; two doors between the same spaces are two element nodes, so no multigraph",
+    "levels":    "the structure is connectivity, the same for every robot type; the use on nodes and approach arcs is accessibility per type; adjacency stays in the knowledge graph",
+    "ids":       "zone: site, R30 (space ref), F1 (flat ref); element: D1012, #505 (03's ref); arc: tail>head, R30>D1012",
+    "units":     "SI: metres",
+    "unknown":   "an Unknown check is counted twice: a pass for ok, a fail for okCertain"
+  },
+
+  "graph_attributes": {
+    "case":            "string",          // Building A
+    "version":         "string",          // v4
+    "ontologyVersion": "string",          // v5  (the knowledge graph it was built from)
+    "robotTypes":      "list of string",  // ["C1", "C2", "C3", "C4", "C5", "C6", "C7"]
+    "counts":          "{nodes: {type: n}, arcs: n, outOfScope: {why: n}}"   // {"nodes": {"space": 17, "front": 29}, "arcs": 210}
+  },
+
+  "nodes": {
+    // Every node has these.
+    "_common": {
+      "id":     "string",                 // R30
+      "layer":  "zone | element",         // zone
+      "type":   "site | space | flat | door | front | stair | ramp | lift | opening",   // space
+      "ref":    "string | absent",        // space/R30  (the knowledge-graph node id; absent for the site)
+      "storey": "string | absent",        // Level 1
+      "x":      "number (m) | absent",    // 5.843
+      "y":      "number (m) | absent",    // 2.385
+      "z":      "number (m) | absent",    // -0.47
+      "use":    "{robot type: use}"       // {"C5": {...}}  (see "use"; site and flat nodes are always usable and carry none)
+    },
+    "space": {
+      "globalId": "string",               // 0Sd8pXByz2VxU9ZPKTWM9H
+      "parts":    "{robot type: integer}" // {"C5": 1}  (the parts the type can move between; 1 = crossed whole)
+    },
+    "flat":  {"frontDoors": "list of string"},   // ["D1012"]
+    "door":  {"role": "Internal | Entrance | FireEscape", "witness": "boolean"},   // Internal, true
+    "front": {"flat": "string", "witness": "boolean"},                              // F1, true
+    "stair": {"witness": "boolean"}                                                 // true  (ramp, lift, opening: as stair)
+  },
+
+  "arcs": {
+    "id":   "string",                     // R30>D1012  (tail>head)
+    "role": "approach | leave",           // approach
+    "tail": "string (a node id)",         // R30
+    "head": "string (a node id)",         // D1012
+    "use":  "{robot type: use} | absent", // approach arcs only: the element's directional checks from the tail
+    "part": "{robot type: integer} | absent"   // {"C5": 0}  (the part of the space at this end; 0 is the largest; space ends only)
+  },
+
+  // One per space node, element node and approach arc, per robot type.
+  "use": {
+    "ok":        "boolean",                                  // false
+    "okCertain": "boolean",                                  // false  (Unknown checks as fails; okCertain implies ok)
+    "cause":     "list of {feature, verdict} | {capability}",   // [{"feature": "S1", "verdict": "Fail"}]  or [{"capability": "climbsStairs"}]
+    "assumed":   "list of string"                            // ["E2"]  (the Unknown checks it passed on)
+  },
+
+  // Per robot type (definition §5).
+  "results": {
+    "reach":                 "list of string",                 // ["F6", "F7", "F8"]
+    "return":                "list of string",                 // ["F6", "F7", "F8"]
+    "roundTrip":             "list of string",                 // ["F6", "F7", "F8"]
+    "oneWay":                "list of string",                 // []  (reached, no way back)
+    "roundTripCertain":      "list of string",                 // ["F6", "F7"]
+    "singlePointsOfFailure": "{node id: [flat id]}",           // {"D1014": ["F1", "F2"], "R66": ["F8", "F9"]}
+    "depth":                 "{flat id: [integer, integer]}",  // {"F8": [5, 5]}  (elements crossed there and back)
+    "metres":                "{flat id: number (m)}",          // {"F8": 31.2}  (street to front door on the navigation graph)
+    "fewestFixes":           "{flat id: [node or arc id] | null}"   // {"F1": ["#502"]}  (the fewest failing things to fix; null: no way even with all fixed)
+  },
+
+  // Findings, not failures: what the inputs say that can't be built as stated.
+  "reported": {
+    "kind":    "oneEnd | selfLoop | manyEnds | noZone | noRole | noWitness | frontOnSite | frontNotOnCommon | entranceAboveGround | notInKnowledgeGraph | navigationDisagrees",
+    "element": "string | absent",   // #502
+    "space":   "string | absent",   // R32
+    "why":     "string"             // both ends in R32 in the knowledge graph
+  },
+
+  "rules": [
+    "every node is a zone or a crossing element; no wall, fixture or room inside a flat",
+    "every arc joins a zone and an element; every approach arc has its leave arc and the reverse",
+    "an element node has two zone neighbours (a lift two or more), or one and is reported oneEnd",
+    "a flat's only neighbours are its front doors; a route never passes through a flat",
+    "a check counts when its feature's role is passage; flag checks never count",
+    "an element node counts its non-directional checks and the type's capabilities; an approach arc the directional checks from its tail",
+    "a front element counts nothing (the destination, 11-29); its doorstep checks wait on a decision",
+    "okCertain implies ok",
+    "roundTrip is reach and return; oneWay is reach less return; roundTripCertain is a subset of roundTrip"
+  ]
+}

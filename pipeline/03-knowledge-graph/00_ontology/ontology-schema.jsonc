@@ -1,0 +1,256 @@
+{
+  "ontology":     "Step 03 knowledge graph: robot readiness of a building",
+  "version":      "v5, 2026-12-06: elt:Opening, stair ends, floor in no space",
+  "described_in": "ontology-structure.md",
+  "conventions": {
+    "nodes": "one node type per term; only nodes carry attributes",
+    "edges": "an edge carries only its type, the name of the relationship",
+    "units": "SI: metres, seconds, kilograms, newtons; slopes as rise over run",
+    "unknown": "a value never measured is left out, never 0 or a pass",
+    "prefixes": {
+      "bot": "places: BOT, the Building Topology Ontology, reused as it is",
+      "elt": "elements: the physical parts a robot meets, each a kind of bot:Element",
+      "rr": "robot readiness: robot types, features and checks"
+    }
+  },
+
+  "nodes": {
+    "bot:Site": {
+      "attributes": {}
+    },
+
+    "bot:Building": {
+      "attributes": {
+        "name": "string"   // Building A
+      }
+    },
+
+    "bot:Storey": {
+      "attributes": {
+        "name":       "string",      // Level 1
+        "floorLevel": "number (m)"   // -0.47  (Level 1)
+      }
+    },
+
+    "bot:Space": {
+      "attributes": {
+        "globalId":    "string",                                                             // 1AbCdEfGhIjKlMnOpQrStU  (R30)
+        "name":        "string",                                                             // Room  (R30, the IFC name as modelled)
+        "x":           "number (m)",                                                         // 5.843  (R30: a point inside it, to place and find it)
+        "y":           "number (m)",                                                         // 2.385  (R30)
+        "z":           "number (m)",                                                         // -0.47  (R30: its floor height)
+        "spaceType":   "Room | Circulation",                                                 // Circulation  (R30)
+        "use":         "Corridor | Vestibule | LiftLobby | StairCore | Lobby | ParcelRoom | RobotStation | Balcony | Hall | Bedroom | Kitchen | Unassigned | …",   // Corridor  (R30; not labelled yet)
+        "area":        "number (m2)",                                                        // 4.49  (R30)
+        "width":       "number (m)",                                                         // 1.29  (R30)
+        "height":      "number (m)",                                                         // 3.048  (R30, floor -0.47 to ceiling 2.578; P5 headroom)
+        "floorFinish": "Tile | Carpet | Timber | Concrete | Vinyl | …",                      // Carpet  (not in the Building A model: no floor covering)
+        "floorSlope":  "number (rise/run)",                                                  // 0.0  (R30, flat)
+        "partOf":      "string (the bot:Space id it is a part of)"                           // space/R32  (R32-raised: the corridor's raised end, behind the steps #502)
+      }
+    },
+
+    "bot:Zone": {
+      "attributes": {
+        "zoneType": "Flat | CommonParts",   // Flat  (F1)
+        "area":     "number (m2)"           // 27.4  (F1)
+      }
+    },
+
+    "bot:Element": {
+      "attributes": {
+        "globalId": "string",       // 0aBcDeFgHiJkLmNoPqRsTu  (D1012)
+        "name":     "string",       // Door-Single:33"x80":1001  (D1012)
+        "x":        "number (m)",   // 6.290  (D1012: the middle of it in plan, to place and find it)
+        "y":        "number (m)",   // 1.327  (D1012)
+        "z":        "number (m)"    // -0.394  (D1012: its foot, the lowest point)
+      }
+    },
+
+    "elt:Door": {
+      "is_a": "bot:Element",
+      "attributes": {
+        "role":         "Entrance | FireEscape | UnitFrontDoor | LiftDoor | Internal | Cupboard",   // UnitFrontDoor  (D1012, front door of F1)
+        "clearWidth":   "number (m)",                                                        // 0.763  (D1012)
+        "overallWidth": "number (m)",                                                        // 0.838  (D1012)
+        "height":       "number (m)",                                                        // 2.03  (D1012, 80 in)
+        "operation":    "SwingLeft | SwingRight | SlideLeft | SlideRight | RollsUp | OpensForward | …",   // SwingRight  (D1012, from the IFC's SINGLE_SWING_RIGHT; OpensForward: a double door, both leaves swing forward)
+        "external":     "boolean",                                                           // false  (D1012)
+        "threshold":    "number (m)",                                                        // absent  (ThresholdThickness empty on all 1,430 door linings)
+        "step":         "number (m)",                                                        // 0.0  (D1010, street entrance)
+        "material":     "Glass | Timber | Metal | …",                                        // Timber  (not in the Building A model)
+        "access":       "Free | PushButton | AccessReader | API | Locked"           // Locked  (D1012, F1's front door: a key from the corridor, E3; the side is elt:accessFrom; Free: no accessFrom edge; not in IFC: survey)
+      }
+    },
+
+    "elt:Stair": {
+      "is_a": "bot:Element",
+      "attributes": {
+        "stairType":   "string",       // half-turn  (#505)
+        "riserType":   "Open | Closed",   // Closed  (#505, S5)
+        "riserHeight": "number (m)",   // 0.17  (not in the Building A model; read from the IFC later)
+        "treadLength": "number (m)",   // 0.28  (not in the Building A model; read from the IFC later)
+        "width":       "number (m)",   // 1.10  (not in the Building A model)
+        "runs":        "integer",      // 2  (#505)
+        "treads":      "integer",      // 11  (#505)
+        "totalRise":   "number (m)",   // 2.015  (#505, Level 1 to 2)
+        "landingStep": "number (m)",   // absent  (#505)
+        "landingDepth": "number (m)"   // absent  (#505: room on the landing, S4 and S3; IFC geometry, not computed yet)
+      }
+    },
+
+    "elt:Lift": {
+      "is_a": "bot:Element",
+      "attributes": {
+        "carWidth":         "number (m)",                // 1.10  (twin lift, L4)
+        "carDepth":         "number (m)",                // 1.50  (twin lift, L4)
+        "landingGap":       "number (m)",                // 0.03  (gap between landing and car, L5; not in IFC)
+        "callButtonHeight": "number (m)",                // 1.00  (landing call button above floor, L8; not in IFC)
+        "carButtonHeight":  "number (m)",                // 1.10  (floor buttons inside the car, L8; not in IFC)
+        "hasAPI":           "boolean",                   // false  (twin lift, L7)
+        "speed":            "number (m/s)",              // 1.0  (car travel speed, for simulation)
+        "doorTime":         "number (s)",                // 4  (doors open, wait, close, for simulation)
+        "ratedLoad":        "number (kg)"                // 630  (8 people; how many robots and people fit)
+      }
+    },
+
+    "elt:Ramp": {
+      "is_a": "bot:Element",
+      "attributes": {
+        "slope": "number (rise/run)",   // 0.083  (1:12; Building A has no ramps)
+        "rise":  "number (m)",          // 0.45  (Building A has no ramps)
+        "width": "number (m)"           // 1.20  (Building A has no ramps)
+      }
+    },
+
+    "elt:Opening": {
+      "is_a": "bot:Element",
+      "attributes": {
+        "width":  "number (m)",   // 1.20  (D1: clear width; an archway or doorless doorway, IFC IfcOpeningElement that no door or window fills)
+        "height": "number (m)",   // 2.10  (P6)
+        "sill":   "number (m)"    // 0.0  (its bottom edge above the floor: a passage only at 0, otherwise a hatch or niche, not an opening)
+      }
+    },
+
+    "elt:Wall": {
+      "is_a": "bot:Element",
+      "attributes": {
+        "kind":     "Wall | Partition | CurtainWall",             // CurtainWall  (shopfront; not in the Building A model yet)
+        "material": "Glass | Concrete | Plaster | Masonry | …",   // Glass  (not in the Building A model yet)
+        "finish":   "Mirror | Polished | Paint | …"               // Mirror  (not in the Building A model yet)
+      }
+    },
+
+    "elt:Fixture": {
+      "is_a": "bot:Element",
+      "attributes": {
+        "kind":       "Cabinet | Locker | Radiator | Shelf | Bench | …",   // Locker  (parcel lockers; not in the Building A model)
+        "height":     "number (m)",                                        // 0.90  (not in the Building A model)
+        "projection": "number (m)"                                         // 0.35  (not in the Building A model)
+      }
+    },
+
+    "elt:Furniture": {
+      "is_a": "bot:Element",
+      "attributes": {
+        "kind":   "Table | Chair | Planter | Trolley | …",   // Planter  (not in the Building A model)
+        "height": "number (m)"                               // 0.75  (not in the Building A model)
+      }
+    },
+
+    "rr:RobotType": {
+      "source": "00-frameworks/robot: robot-classes.json",
+      "attributes": {
+        "label":            "string",              // wheeled, no interface  (C1)
+        "robotsOfType":     "integer",             // 56  (C1)
+        "width":            "number (m)",          // 0.51  (C1)
+        "depth":            "number (m)",          // 0.53  (C1)
+        "height":           "number (m)",          // 1.28  (C1)
+        "turningDiameter":  "number (m)",          // 0.74  (C1)
+        "turnRadius":       "number (m)",          // 0.67  (C1)
+        "payload":          "number (kg)",         // 40  (C1)
+        "speed":            "number (m/s)",        // 1.15  (C1)
+        "maxStep":          "number (m)",          // 0.02  (C1)
+        "maxRiser":         "number (m)",          // 0.0  (C1, does not climb stairs)
+        "minTread":         "number (m)",          // absent  (C1, does not climb stairs)
+        "maxSlope":         "number (rise/run)",   // 0.087  (C1, 5°)
+        "maxGap":           "number (m)",          // 0.038  (C1)
+        "climbsStairs":     "boolean",             // false  (C1)
+        "doorAccess":       "open_only | manual | api",         // open_only  (C1)
+        "liftAccess":       "none | buttons | api",            // none  (C1)
+        "findsDestination": "string",              // map  (C1)
+        "detectsGlass":     "boolean",             // absent  (none of 56 C1 robots publishes it)
+        "pushForce":        "number (N)",          // absent  (none of 56 C1 robots publishes it)
+        "sources":          "object"               // {"width": "median of 44 of 56 C1 robots (catalogue v1.1)"}
+      }
+    },
+
+    "rr:Feature": {
+      "source": "00-frameworks/building: building-features-catalogue.json",
+      "attributes": {
+        "id":               "string",                                         // P3
+        "parameter":        "string",                                         // Threshold height (mm)  (P3)
+        "why":              "string",                                         // Raised thresholds can stop small wheels.  (P3)
+        "origin":           "string",                                         // Park & Park (2026), entrances  (P3)
+        "group":            "string",                                         // Level change  (P3)
+        "subgroup":         "string",                                         // Steps and thresholds  (P3)
+        "elementAttribute": "string (an elt: attribute, as type.attribute)",  // elt:Door.threshold  (P3)
+        "spaceAttribute":   "string (a bot:Space attribute)",                 // bot:Space.z  (P3: the floor beside the door)
+        "robotAttribute":   "width | depth | height | turningDiameter | turnRadius | maxStep | maxRiser | minTread | maxSlope | maxGap | climbsStairs | doorAccess | liftAccess | detectsGlass | pushForce",   // maxStep  (P3)
+        "effect":           "passage | doorstep | flag",                      // passage  (P3: a fail cuts the route through the door)
+        "directional":      "boolean",                                        // false  (P3: the same from either side. true: the answer depends on the side the robot comes from, one check per side, each with rr:approachedFrom: D2 D4 D5 D6 E2 E3 E4 P2 L8-call V5)
+        "checkKind":        "measure | ability",                              // measure  (P3: a number against a limit)
+        "op":               "<= | >= | in",                                   // <=  (P3; in: E2, D5, L8, the robot's access is in the allowed list)
+        "unit":             "string",                                         // mm  (P3)
+        "threshold":        "string",                                         // PP ≤ 20; RFA ≤ 6 on floors; ADA ≤ 13  (P3)
+        "thresholdSources": "list",                                           // ["Robot standard", "Human code"]  (P3)
+        "dataSource":       "ifcProperty | ifcGeometry | pipeline | survey"   // survey  (P3: ThresholdThickness empty on all 1,430 door linings)
+      }
+    },
+
+    "rr:Check": {
+      "attributes": {
+        "verdict":  "Pass | Fail | Unknown",   // Fail  (D1 on D1006 for C1: a non-directional feature, one check for both sides)
+        "value":    "any",                     // 0.535  (D1006 clear width)
+        "expected": "string",                  // >= 0.610 m  (C1 width 0.51 + 2 × 0.05)
+        "proposal": "string"                   // make clear width 0.670 m (now 0.535 m)  (D1006)
+      }
+    }
+  },
+
+  "edges": {
+    "bot:hasBuilding":     "bot:Site → bot:Building",              // site → Building A
+    "bot:hasStorey":       "bot:Building → bot:Storey",            // Building A → Level 1
+    "bot:containsZone":    "bot:Building → bot:Zone",              // Building A → F1
+    "bot:hasSpace":        "bot:Storey | bot:Zone → bot:Space",    // Level 1 → R4, and F1 → R4
+    "bot:adjacentElement": "bot:Site | bot:Space → bot:Element",   // R30 → D1012; site → D1010 (the street beside an entrance; bot:Site is a bot:Zone)
+    "bot:containsElement": "bot:Storey → bot:Element",             // Level 1 → D1012
+    "elt:frontDoor":       "bot:Zone → elt:Door",                  // F1 → D1012
+    "elt:opensInto":       "elt:Door → bot:Space | bot:Site",      // D1012 → R4  (the pull side; pushed open from R30)
+    "elt:accessFrom":      "elt:Door → bot:Space | bot:Site",      // D1012 → R30  (the side its access is met from: locked from the corridor; 0, 1 or 2 per door)
+    "elt:lowerStorey":     "elt:Stair | elt:Ramp → bot:Storey",    // stair #505 → Level 1
+    "elt:upperStorey":     "elt:Stair | elt:Ramp → bot:Storey",    // stair #505 → Level 2
+    "elt:servesStorey":    "elt:Lift → bot:Storey",                // twin lift → Level 1, 2, 3, 4  (one edge per stop)
+    "elt:landingDoor":     "elt:Lift → elt:Door",                  // twin lift → its 0.80 m door on each level
+    "rr:feature":          "rr:Check → rr:Feature (required)",     // check (D1, D1006, C1) → D1
+    "rr:robotType":        "rr:Check → rr:RobotType (required)",   // check (D1, D1006, C1) → C1
+    "rr:element":          "rr:Check → bot:Element",               // check (D1, D1006, C1) → D1006
+    "rr:space":            "rr:Check → bot:Space",                 // check (P1, R30, C1) → R30, the space checked (space features only)
+    "rr:approachedFrom":   "rr:Check → bot:Space | bot:Site"       // check (D2, D1002, C1, from R183) → R183: the side the robot comes from (directional features only)
+  },
+
+  "rules": [
+    "a check has at least one of the edges rr:element and rr:space",
+    "a non-directional feature (directional false) gives one check per element (or space) and robot type, with no rr:approachedFrom: its answer holds from either side",
+    "a directional feature gives one check per side the element can be approached from (each zone adjacent to it), each with rr:approachedFrom",
+    "push or pull is worked out, never stored: Pull when a door check's rr:approachedFrom is the door's elt:opensInto zone, Push otherwise, Slide or Automatic from operation; 02d uses it to judge D4, D5 and D6 and says it in the check's expected (pull: needs a gripper)",
+    "rr:approachedFrom is present exactly when the check's feature is directional; rr:space names the space checked, never the side",
+    "elt:opensInto, elt:accessFrom and rr:approachedFrom point at a zone adjacent to the door (bot:adjacentElement): one of its two sides",
+    "a door has no elt:accessFrom when access is Free, and one or two when it is not; from a side with no accessFrom the door is free to pass (free exit): E2 and E3 judge access only from an accessFrom side",
+    "an elt:Opening is adjacent to the two zones it joins (bot:adjacentElement), like a door; only an opening with sill 0 is one",
+    "a stair or ramp stays one element, flights and landings included; it is bot:adjacentElement of exactly two spaces: the one its foot lands in on its lowerStorey and the one its head lands in on its upperStorey, never a space it only borders",
+    "two spaces that meet with no element between them (no wall, no opening) are both kept; step 05 treats them as one place",
+    "floor in no space: step 02 adds a sliver to the space it shares most boundary with, paving at an entrance to the site; a larger piece a robot can cross becomes a bot:Space with use Unassigned, a data defect; the rest is reported and left out",
+    "a feature's elementAttribute, spaceAttribute and robotAttribute are stored as attributes, because they name an attribute, not a node; a feature has at least one of elementAttribute and spaceAttribute, unless no node stores what it measures yet"
+  ]
+}

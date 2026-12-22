@@ -1,0 +1,133 @@
+{
+ "framework": "O3 - Dynamic simulation framework",
+ "about": "The network and disruption framework (00): how robots move over time, what a disruption is, and when a delivery passes. 13's scenarios and 15's pillars B and C read it; change a threshold here and both follow.",
+ "simulation": {
+  "step": 0.1,
+  "time_limit": 600,
+  "seed": 1,
+  "information": "fleet",
+  "sense_range": 3.0,
+  "retry": 5.0,
+  "wait_before_replan": 30.0,
+  "deadlock_after": 6.0,
+  "people": {
+   "slow_within": 2.0,
+   "stop_within": 0.8,
+   "width": 0.6,
+   "speed": 1.2
+  },
+  "dwell": 0.0,
+  "lift": {
+   "capacity": 1,
+   "speed": 1.0,
+   "door_time": 3.0
+  }
+ },
+ "success": {
+  "late_factor": 2.0,
+  "max_wasted": 30.0,
+  "max_wait": 120.0,
+  "late_grace": 30.0
+ },
+ "success_note": "O3 §4.1: LATE over late_factor x the undisturbed time and late_grace s late; STUCK over max_wait s waiting; WASTED over max_wasted m further; TIMEOUT at simulation.time_limit",
+ "disruptions": [
+  {
+   "id": "N1",
+   "name": "an element on the route closed",
+   "applies": "each door (not the front door), stair and entrance on the route",
+   "survived": "arrives by another route",
+   "fails_as": [
+    "NO_ROUTE",
+    "LATE"
+   ],
+   "features": [],
+   "tests": "Rerouting round a closed door, stair or entrance (redundancy)"
+  },
+  {
+   "id": "N2",
+   "name": "the lift out of service",
+   "applies": "the route rides a lift",
+   "survived": "arrives another way",
+   "fails_as": [
+    "NO_ROUTE"
+   ],
+   "features": [],
+   "tests": "Rerouting without the lift (lift redundancy)"
+  },
+  {
+   "id": "N3",
+   "name": "a person walking the other way, met at the route's narrowest point (2 m or more from either end)",
+   "applies": "always",
+   "survived": "passes or gives way, arrives in time",
+   "fails_as": [
+    "NEAR_MISS",
+    "LATE",
+    "STUCK",
+    "TIMEOUT"
+   ],
+   "features": [
+    "I2"
+   ],
+   "was": "v0.1: a person standing 60 s; failed by construction (60 s of waiting is always over the 30 s grace)",
+   "tests": "Passing a person"
+  },
+  {
+   "id": "N4",
+   "name": "a robot of its class coming the other way, met in the narrowest stretch",
+   "applies": "always",
+   "survived": "both arrive, no overlap",
+   "fails_as": [
+    "COLLISION",
+    "STUCK"
+   ],
+   "features": [
+    "I3"
+   ],
+   "tests": "Passing a robot of its class: waiting and giving way"
+  },
+  {
+   "id": "N5",
+   "name": "the last corridor door before the front door closed for 60 s",
+   "applies": "the route passes such a door",
+   "survived": "opens it (manual or API) or waits, arrives in time",
+   "fails_as": [
+    "LATE",
+    "STUCK"
+   ],
+   "features": [
+    "D5",
+    "D6",
+    "D7"
+   ],
+   "tests": "Getting through a closed door: opening it or waiting it out"
+  },
+  {
+   "id": "N6",
+   "name": "an obstacle (a cart, bins, parcels) on the route's centre line in the middle of one corridor or lobby on the route, each in turn",
+   "applies": "the route crosses a common room before the destination's own",
+   "survived": "it gets past or round it, and arrives in time",
+   "fails_as": [
+    "NO_ROUTE",
+    "STUCK",
+    "LATE",
+    "TIMEOUT"
+   ],
+   "features": [],
+   "tests": "A robot gets past a single obstacle left anywhere on its route"
+  },
+  {
+   "id": "N7",
+   "name": "an obstacle in every corridor and lobby on the route at once (the N6 carts together)",
+   "applies": "the route crosses two or more common rooms before the destination's own",
+   "survived": "it gets past or round all of them, and arrives in time",
+   "fails_as": [
+    "NO_ROUTE",
+    "STUCK",
+    "LATE",
+    "TIMEOUT"
+   ],
+   "features": [],
+   "tests": "A robot gets through its route with obstacles left in several places at once"
+  }
+ ]
+}

@@ -1,0 +1,3767 @@
+{
+ "framework": "O2 - Building features framework.md",
+ "framework_version": "v1.43",
+ "count": 50,
+ "parts": {
+  "building": 50
+ },
+ "counts": {
+  "evaluation": {
+   "element": 14,
+   "spatial": 16,
+   "network": 6,
+   "operational": 14
+  },
+  "directional": [
+   "D2",
+   "D4",
+   "D5",
+   "D6",
+   "E2",
+   "E3",
+   "E4",
+   "L8",
+   "P2",
+   "V5"
+  ],
+  "threshold_source": {
+   "Robot standard": 18,
+   "Robot capability": 11,
+   "Human code": 11,
+   "To be set": 10
+  },
+  "ifc_status": {
+   "not_in_ifc": 19,
+   "pipeline": 2,
+   "measured": 3,
+   "derivable": 26
+  }
+ },
+ "groups": [
+  {
+   "name": "Level change",
+   "part": "building",
+   "subgroups": [
+    {
+     "name": "Steps and thresholds",
+     "features": [
+      "P3",
+      "P4"
+     ]
+    },
+    {
+     "name": "Stairs",
+     "features": [
+      "S1",
+      "S2",
+      "S5",
+      "S6"
+     ]
+    },
+    {
+     "name": "Ramps and slopes",
+     "features": [
+      "M1",
+      "M2"
+     ]
+    },
+    {
+     "name": "Lifts",
+     "features": [
+      "L5"
+     ]
+    },
+    {
+     "name": "Edges and drops",
+     "features": [
+      "P7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Clearance",
+   "part": "building",
+   "subgroups": [
+    {
+     "name": "Doors",
+     "features": [
+      "D1",
+      "D3",
+      "P6"
+     ]
+    },
+    {
+     "name": "Routes and stairs",
+     "features": [
+      "P1",
+      "I2",
+      "I3",
+      "P8",
+      "S4",
+      "P5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Manoeuvring",
+   "part": "building",
+   "subgroups": [
+    {
+     "name": "At doors",
+     "features": [
+      "D2",
+      "D4"
+     ]
+    },
+    {
+     "name": "Routes and stairs",
+     "features": [
+      "P2",
+      "S3",
+      "S7"
+     ]
+    },
+    {
+     "name": "Lifts",
+     "features": [
+      "L3",
+      "L4"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Operating",
+   "part": "building",
+   "subgroups": [
+    {
+     "name": "Doors",
+     "features": [
+      "D5",
+      "D6",
+      "D7"
+     ]
+    },
+    {
+     "name": "Lifts",
+     "features": [
+      "L7",
+      "L8",
+      "L9"
+     ]
+    },
+    {
+     "name": "Access control",
+     "features": [
+      "E2",
+      "E3"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Perception",
+   "part": "building",
+   "subgroups": [
+    {
+     "name": "Surfaces, glazing and walls",
+     "features": [
+      "F3",
+      "F4",
+      "W1",
+      "W2",
+      "W3"
+     ]
+    },
+    {
+     "name": "Overhanging elements",
+     "features": [
+      "P9"
+     ]
+    },
+    {
+     "name": "Positioning and communication",
+     "features": [
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Traction",
+   "part": "building",
+   "subgroups": [
+    {
+     "name": "Floor surfaces",
+     "features": [
+      "F1",
+      "F2",
+      "F5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Delivery",
+   "part": "building",
+   "subgroups": [
+    {
+     "name": "At the unit door",
+     "features": [
+      "E4"
+     ]
+    },
+    {
+     "name": "Facilities",
+     "features": [
+      "V1",
+      "V2"
+     ]
+    }
+   ]
+  }
+ ],
+ "features": [
+  {
+   "id": "P3",
+   "was": "E4",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Steps and thresholds",
+   "section": "2.1.1",
+   "origin": "Park & Park (2026), entrances",
+   "parameter": "Threshold height (mm)",
+   "why": "Raised thresholds can stop small wheels.",
+   "recognised_by": "Every door threshold",
+   "rule_type": "element",
+   "anchor": "door",
+   "unit": "mm",
+   "threshold": "PP ≤ 20; RFA ≤ 6 on floors, door sills excluded; ADA ≤ 13",
+   "threshold_sources": [
+    "Robot standard",
+    "Human code"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "max_step",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_step`",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_step",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "`ThresholdThickness`: empty on all 1,430 door linings",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "passage",
+   "directional": false,
+   "image": "images/P3.png",
+   "rr": {
+    "id": "P3",
+    "parameter": "Threshold height (mm)",
+    "why": "Raised thresholds can stop small wheels.",
+    "origin": "Park & Park (2026), entrances",
+    "group": "Level change",
+    "subgroup": "Steps and thresholds",
+    "elementAttribute": [
+     "elt:Door.threshold"
+    ],
+    "spaceAttribute": [
+     "bot:Space.z"
+    ],
+    "robotAttribute": "maxStep",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "unit": "mm",
+    "threshold": "PP ≤ 20; RFA ≤ 6 on floors, door sills excluded; ADA ≤ 13",
+    "thresholdSources": [
+     "Robot standard",
+     "Human code"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "P4",
+   "was": "F2",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Steps and thresholds",
+   "section": "2.1.1",
+   "origin": "this framework",
+   "parameter": "Steps on the route: at each entrance and within a floor",
+   "why": "A step stops every robot that can't climb it: at the door in from the street, a kerb or stoop keeps it out of the building; inside, a split level or single step cuts it off from part of a floor.",
+   "recognised_by": "Each entrance: the floor outside it at the robot's approach point (06a, from slabs up to 1 m below the door), and the step from it to the door's foot; not judged where no floor is modelled outside (untested); where that floor sits above the street, the way down is named: a stair (S1) or ramp (M1) if modelled, else untested. And a change in floor level inside one storey, on a route",
+   "rule_type": "pattern",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "class `max_step`; ADA §303: a level change over 1/2 in needs a ramp; UK ADK bans single steps in the common parts of blocks of flats",
+   "threshold_sources": [
+    "Robot capability",
+    "Human code"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "max_step",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_step`",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_step",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry; graph; slabs outside the door (06a)",
+   "ifc_status": "pipeline",
+   "needs": [
+    "external doors",
+    "slabs"
+   ],
+   "needs_pipeline": [
+    "06a"
+   ],
+   "needs_text": "external doors, slabs, pipeline (06a)",
+   "rule_status": "Written (06d; steps 07–11 as a failed step)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": "images/P4.png",
+   "rr": {
+    "id": "P4",
+    "parameter": "Steps on the route: at each entrance and within a floor",
+    "why": "A step stops every robot that can't climb it: at the door in from the street, a kerb or stoop keeps it out of the building; inside, a split level or single step cuts it off from part of a floor.",
+    "origin": "this framework",
+    "group": "Level change",
+    "subgroup": "Steps and thresholds",
+    "elementAttribute": [
+     "elt:Door.step"
+    ],
+    "spaceAttribute": [
+     "bot:Space.z"
+    ],
+    "robotAttribute": "maxStep",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "threshold": "class `max_step`; ADA §303: a level change over 1/2 in needs a ramp; UK ADK bans single steps in the common parts of blocks of flats",
+    "thresholdSources": [
+     "Robot capability",
+     "Human code"
+    ],
+    "dataSource": "pipeline"
+   }
+  },
+  {
+   "id": "S1",
+   "was": "R1",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Stairs",
+   "section": "2.1.2",
+   "origin": "this study, stairs",
+   "parameter": "Stair riser height (m)",
+   "why": "Riser height decides which legged robots can climb.",
+   "recognised_by": "Every stair flight",
+   "rule_type": "element",
+   "anchor": "stair",
+   "unit": "m",
+   "threshold": "codes: ADA 0.10–0.18 (common stairs), IRC ≤ 0.196, IBC ≤ 0.178, UK private 0.15–0.22. Fit: C4 ≤ 0.30, C5 ≤ 0.20, C6 ≤ 0.196 (assumed), C7 ≤ 0.20 (**see §9: taken from single-step figures, not stair specs**). Robot stair specs: Spot \"typically 7 in. rise\", ANYmal D ≤ 0.23, LYNX M20 0.25",
+   "threshold_sources": [
+    "Robot capability",
+    "Human code"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "max_riser",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_riser`, climbers",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_riser",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": true,
+    "arms": false
+   },
+   "in_ifc": "`IfcStairFlight.RiserHeight`",
+   "ifc_status": "measured",
+   "needs": [
+    "stairs"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "stairs",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": "images/S1.png",
+   "rr": {
+    "id": "S1",
+    "parameter": "Stair riser height (m)",
+    "why": "Riser height decides which legged robots can climb.",
+    "origin": "this study, stairs",
+    "group": "Level change",
+    "subgroup": "Stairs",
+    "elementAttribute": [
+     "elt:Stair.riserHeight"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "maxRiser",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "unit": "m",
+    "threshold": "codes: ADA 0.10–0.18 (common stairs), IRC ≤ 0.196, IBC ≤ 0.178, UK private 0.15–0.22. Fit: C4 ≤ 0.30, C5 ≤ 0.20, C6 ≤ 0.196 (assumed), C7 ≤ 0.20 (**see §9: taken from single-step figures, not stair specs**). Robot stair specs: Spot \"typically 7 in. rise\", ANYmal D ≤ 0.23, LYNX M20 0.25",
+    "thresholdSources": [
+     "Robot capability",
+     "Human code"
+    ],
+    "dataSource": "ifcProperty"
+   }
+  },
+  {
+   "id": "S2",
+   "was": "R2",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Stairs",
+   "section": "2.1.2",
+   "origin": "this study, stairs",
+   "parameter": "Stair tread length (m)",
+   "why": "Short treads leave no room for robot feet.",
+   "recognised_by": "Every stair flight",
+   "rule_type": "element",
+   "anchor": "stair",
+   "unit": "m",
+   "threshold": "codes: ADA ≥ 0.28, IRC ≥ 0.254, IBC ≥ 0.279, UK private 0.22–0.30. Robots: Spot \"10–11 in. run\", ANYmal D ≥ 0.21. No class limit yet",
+   "threshold_sources": [
+    "Human code",
+    "Robot capability"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "min_tread",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `min_tread`, climbers",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "min_tread",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": true,
+    "arms": false
+   },
+   "in_ifc": "`TreadLength`",
+   "ifc_status": "measured",
+   "needs": [
+    "stairs"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "stairs",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "S2",
+    "parameter": "Stair tread length (m)",
+    "why": "Short treads leave no room for robot feet.",
+    "origin": "this study, stairs",
+    "group": "Level change",
+    "subgroup": "Stairs",
+    "elementAttribute": [
+     "elt:Stair.treadLength"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "minTread",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "codes: ADA ≥ 0.28, IRC ≥ 0.254, IBC ≥ 0.279, UK private 0.22–0.30. Robots: Spot \"10–11 in. run\", ANYmal D ≥ 0.21. No class limit yet",
+    "thresholdSources": [
+     "Human code",
+     "Robot capability"
+    ],
+    "dataSource": "ifcProperty"
+   }
+  },
+  {
+   "id": "S5",
+   "was": "F21",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Stairs",
+   "section": "2.1.2",
+   "origin": "this framework",
+   "parameter": "Open risers and nosing",
+   "why": "Open risers and nosings catch feet and confuse sensors.",
+   "recognised_by": "Every flight with open risers: 06a reads each riser from the geometry (the gap between two treads covered by a riser, or only by the tread's own thickness; no IFC property records it). Nosings are not read yet",
+   "rule_type": "element",
+   "anchor": "stair",
+   "unit": null,
+   "threshold": "ADA bans open risers on public stairs; IRC allows them in homes with conditions. Robots: \"slatted stairs tended to trip up policies\" (Siekmann et al. 2021); Spot finds open risers \"difficult to make out\"",
+   "threshold_sources": [
+    "Human code",
+    "Robot capability"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "climbs_stairs",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit `climbs_stairs`: true passes closed risers; climbers",
+   "fit": {
+    "kind": "ability",
+    "from": "climbs_stairs",
+    "passes": {
+     "true": [
+      "closed risers"
+     ]
+    },
+    "fails": {
+     "true": []
+    },
+    "climbers": true
+   },
+   "in_ifc": "flights (06a, risers from geometry)",
+   "ifc_status": "derivable",
+   "needs": [
+    "stairs"
+   ],
+   "needs_pipeline": [
+    "06a"
+   ],
+   "needs_text": "stairs, pipeline (06a)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "S5",
+    "parameter": "Open risers and nosing",
+    "why": "Open risers and nosings catch feet and confuse sensors.",
+    "origin": "this framework",
+    "group": "Level change",
+    "subgroup": "Stairs",
+    "elementAttribute": [
+     "elt:Stair.riserType"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "climbsStairs",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "ability",
+    "op": "in",
+    "threshold": "ADA bans open risers on public stairs; IRC allows them in homes with conditions. Robots: \"slatted stairs tended to trip up policies\" (Siekmann et al. 2021); Spot finds open risers \"difficult to make out\"",
+    "thresholdSources": [
+     "Human code",
+     "Robot capability"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "S6",
+   "was": "F22",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Stairs",
+   "section": "2.1.2",
+   "origin": "this framework",
+   "parameter": "Varying treads: winders, curved flights",
+   "why": "Winders give uneven footing that robots handle badly.",
+   "recognised_by": "Every flight with winders or a curved plan",
+   "rule_type": "element",
+   "anchor": "stair",
+   "unit": null,
+   "threshold": "IRC allows winders and spiral stairs in homes with conditions; no robot evidence",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "climbs_stairs",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit `climbs_stairs`: true passes straight treads; climbers",
+   "fit": {
+    "kind": "ability",
+    "from": "climbs_stairs",
+    "passes": {
+     "true": [
+      "straight treads"
+     ]
+    },
+    "fails": {
+     "true": []
+    },
+    "climbers": true
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "stairs"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "stairs",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "S6",
+    "parameter": "Varying treads: winders, curved flights",
+    "why": "Winders give uneven footing that robots handle badly.",
+    "origin": "this framework",
+    "group": "Level change",
+    "subgroup": "Stairs",
+    "elementAttribute": [
+     "elt:Stair.stairType"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "climbsStairs",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "ability",
+    "op": "in",
+    "threshold": "IRC allows winders and spiral stairs in homes with conditions; no robot evidence",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "M1",
+   "was": "E5",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Ramps and slopes",
+   "section": "2.1.3",
+   "origin": "Park & Park (2026), entrances",
+   "parameter": "Ramp slope",
+   "why": "Steep ramps exceed what wheeled robots can climb.",
+   "recognised_by": "Every ramp",
+   "rule_type": "element",
+   "anchor": "ramp",
+   "unit": null,
+   "threshold": "PP 1/12 / 1/18 / 1/24; RFA A ≤ 1/12; ADA ramps ≤ 1:12. Wheeled robots in the catalogue: median 5° (about 1:11.4)",
+   "threshold_sources": [
+    "Robot standard",
+    "Human code",
+    "Robot capability"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "max_slope",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_slope`",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_slope",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "`IfcRamp` geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "ramps"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "ramps",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "M1",
+    "parameter": "Ramp slope",
+    "why": "Steep ramps exceed what wheeled robots can climb.",
+    "origin": "Park & Park (2026), entrances",
+    "group": "Level change",
+    "subgroup": "Ramps and slopes",
+    "elementAttribute": [
+     "elt:Ramp.slope"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "maxSlope",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "threshold": "PP 1/12 / 1/18 / 1/24; RFA A ≤ 1/12; ADA ramps ≤ 1:12. Wheeled robots in the catalogue: median 5° (about 1:11.4)",
+    "thresholdSources": [
+     "Robot standard",
+     "Human code",
+     "Robot capability"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "M2",
+   "was": "P3",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Ramps and slopes",
+   "section": "2.1.3",
+   "origin": "Park & Park (2026), passageways",
+   "parameter": "Floor slope on routes",
+   "why": "Sloped floors strain motors and make robots slip.",
+   "recognised_by": "Floor surfaces on a route that slope",
+   "rule_type": "pattern",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "PP 1/12 / 1/18 / 1/24; ADA walking surfaces ≤ 1:20",
+   "threshold_sources": [
+    "Robot standard",
+    "Human code"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "max_slope",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_slope`",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_slope",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "slabs"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "slabs",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "M2",
+    "parameter": "Floor slope on routes",
+    "why": "Sloped floors strain motors and make robots slip.",
+    "origin": "Park & Park (2026), passageways",
+    "group": "Level change",
+    "subgroup": "Ramps and slopes",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.floorSlope"
+    ],
+    "robotAttribute": "maxSlope",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "threshold": "PP 1/12 / 1/18 / 1/24; ADA walking surfaces ≤ 1:20",
+    "thresholdSources": [
+     "Robot standard",
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "L5",
+   "was": "L4",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Lifts",
+   "section": "2.1.4",
+   "origin": "Park & Park (2026), lifts",
+   "parameter": "Gap between landing and car (mm)",
+   "why": "A wide gap can trap small wheels.",
+   "recognised_by": "Every lift landing",
+   "rule_type": "element",
+   "anchor": "lift",
+   "unit": "mm",
+   "threshold": "≤ 30",
+   "threshold_sources": [
+    "Robot standard",
+    "Human code"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "max_gap",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_gap`",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_gap",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/L5.png",
+   "rr": {
+    "id": "L5",
+    "parameter": "Gap between landing and car (mm)",
+    "why": "A wide gap can trap small wheels.",
+    "origin": "Park & Park (2026), lifts",
+    "group": "Level change",
+    "subgroup": "Lifts",
+    "elementAttribute": [
+     "elt:Lift.landingGap"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "maxGap",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "unit": "mm",
+    "threshold": "≤ 30",
+    "thresholdSources": [
+     "Robot standard",
+     "Human code"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "P7",
+   "was": "H1",
+   "capability": "Level change",
+   "part": "building",
+   "group": "Level change",
+   "subgroup": "Edges and drops",
+   "section": "2.1.5",
+   "origin": "O1 §4.3, hazards",
+   "parameter": "Unguarded edges and drops beside routes: distance from the route to the edge (m)",
+   "why": "A robot near an unguarded edge can fall.",
+   "recognised_by": "A floor edge with a drop beside a route, and whether a guard runs along it",
+   "rule_type": "pattern",
+   "anchor": "route",
+   "unit": "m",
+   "threshold": "no robot distance anywhere. Code precedent: IBC guards a drop > 762 mm within 914 mm of the edge (snippet; check the text); UK ADK guards > 600 mm in dwellings. Pudu and Keenon require guardrails at stair edges",
+   "threshold_sources": [
+    "Human code",
+    "Robot capability"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "network",
+   "tested_against": [],
+   "tested_against_text": "reported",
+   "fit": null,
+   "in_ifc": "geometry, railings",
+   "ifc_status": "derivable",
+   "needs": [
+    "slabs",
+    "stairs",
+    "railings"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "slabs, stairs, railings",
+   "rule_status": "Proxy only (railings counted)",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "P7",
+    "parameter": "Unguarded edges and drops beside routes: distance from the route to the edge (m)",
+    "why": "A robot near an unguarded edge can fall.",
+    "origin": "O1 §4.3, hazards",
+    "group": "Level change",
+    "subgroup": "Edges and drops",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "unit": "m",
+    "threshold": "no robot distance anywhere. Code precedent: IBC guards a drop > 762 mm within 914 mm of the edge (snippet; check the text); UK ADK guards > 600 mm in dwellings. Pudu and Keenon require guardrails at stair edges",
+    "thresholdSources": [
+     "Human code",
+     "Robot capability"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "D1",
+   "was": "E1",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Doors",
+   "section": "2.2.1",
+   "origin": "Park & Park (2026), entrances",
+   "parameter": "Door clear width (m)",
+   "why": "Too narrow a door stops a robot outright.",
+   "recognised_by": "Every door, lift doors included",
+   "rule_type": "element",
+   "anchor": "door",
+   "unit": "m",
+   "threshold": "PP 0.9 / 1.0 / 1.2; RFA A ≥ 0.9; lift doors: PP 0.8 / 1.0 / 1.2, RFA A ≥ 1.0; fit: width + 2 × 0.05",
+   "threshold_sources": [
+    "Robot standard",
+    "Robot capability"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "width",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `width` + 2 margin",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "width",
+    "sides": 2,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "`IfcDoor.OverallWidth` − 0.075 (O1 §4.5)",
+   "ifc_status": "measured",
+   "needs": [
+    "doors"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "doors",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "passage",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "D1",
+    "parameter": "Door clear width (m)",
+    "why": "Too narrow a door stops a robot outright.",
+    "origin": "Park & Park (2026), entrances",
+    "group": "Clearance",
+    "subgroup": "Doors",
+    "elementAttribute": [
+     "elt:Door.clearWidth",
+     "elt:Opening.width"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "width",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "PP 0.9 / 1.0 / 1.2; RFA A ≥ 0.9; lift doors: PP 0.8 / 1.0 / 1.2, RFA A ≥ 1.0; fit: width + 2 × 0.05",
+    "thresholdSources": [
+     "Robot standard",
+     "Robot capability"
+    ],
+    "dataSource": "ifcProperty"
+   }
+  },
+  {
+   "id": "D3",
+   "was": "F15",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Doors",
+   "section": "2.2.1",
+   "origin": "this framework",
+   "parameter": "Vestibules: two doors in series, and the space between (m)",
+   "why": "Two doors close together trap a robot between them.",
+   "recognised_by": "A small room with exactly two doors in line, one of them a building entrance",
+   "rule_type": "pattern",
+   "anchor": "entrance",
+   "unit": "m",
+   "threshold": "ADA: 1220 mm plus the door swings; UK homes: doors ≥ 1500 mm apart; fit: robot depth + door swing",
+   "threshold_sources": [
+    "Human code",
+    "Robot capability"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "depth",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `depth` + margin + swing, openers",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "depth",
+    "sides": 1,
+    "plus": "swing",
+    "openers": true,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "doors",
+    "rooms"
+   ],
+   "needs_pipeline": [
+    "05",
+    "10a"
+   ],
+   "needs_text": "doors, rooms, pipeline (05, 10a)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "passage",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "D3",
+    "parameter": "Vestibules: two doors in series, and the space between (m)",
+    "why": "Two doors close together trap a robot between them.",
+    "origin": "this framework",
+    "group": "Clearance",
+    "subgroup": "Doors",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.use"
+    ],
+    "robotAttribute": "depth",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "ADA: 1220 mm plus the door swings; UK homes: doors ≥ 1500 mm apart; fit: robot depth + door swing",
+    "thresholdSources": [
+     "Human code",
+     "Robot capability"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "P6",
+   "was": "F19",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Doors",
+   "section": "2.2.1",
+   "origin": "this framework",
+   "parameter": "Door height (m)",
+   "why": "Low doors stop tall robots and their payloads.",
+   "recognised_by": "Every door",
+   "rule_type": "element",
+   "anchor": "door",
+   "unit": "m",
+   "threshold": "none",
+   "threshold_sources": [
+    "Robot capability"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "height",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `height`",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "height",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "`IfcDoor.OverallHeight`",
+   "ifc_status": "derivable",
+   "needs": [
+    "doors"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "doors",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": "images/P6.png",
+   "rr": {
+    "id": "P6",
+    "parameter": "Door height (m)",
+    "why": "Low doors stop tall robots and their payloads.",
+    "origin": "this framework",
+    "group": "Clearance",
+    "subgroup": "Doors",
+    "elementAttribute": [
+     "elt:Door.height",
+     "elt:Opening.height"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "height",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "none",
+    "thresholdSources": [
+     "Robot capability"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "P1",
+   "was": "E2",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Routes and stairs",
+   "section": "2.2.2",
+   "origin": "Park & Park (2026), entrances",
+   "parameter": "Access route width (m)",
+   "why": "Route width decides which robot sizes can pass.",
+   "recognised_by": "The narrowest section of each circulation space (06b's circulation, 06c's common rooms), after furniture and fixed fittings: the width at which it pinches in two, or a narrow stretch holds a tenth of it",
+   "rule_type": "pattern",
+   "anchor": "corridor",
+   "unit": "m",
+   "threshold": "PP 1.2 / 1.5 / 1.8; RFA A ≥ 1.8 (two robots), B 1.2–1.8 (robot and person); Singapore residential 1.5",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "width",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `width` + 2 margin",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "width",
+    "sides": 2,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "rooms",
+    "doors",
+    "walls"
+   ],
+   "needs_pipeline": [
+    "07"
+   ],
+   "needs_text": "rooms, doors, walls, pipeline (07)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "passage",
+   "directional": false,
+   "image": "images/P1.png",
+   "rr": {
+    "id": "P1",
+    "parameter": "Access route width (m)",
+    "why": "Route width decides which robot sizes can pass.",
+    "origin": "Park & Park (2026), entrances",
+    "group": "Clearance",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.width"
+    ],
+    "robotAttribute": "width",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "PP 1.2 / 1.5 / 1.8; RFA A ≥ 1.8 (two robots), B 1.2–1.8 (robot and person); Singapore residential 1.5",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "I2",
+   "was": "S1",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Routes and stairs",
+   "section": "2.2.2",
+   "origin": "O1 §4.3, space",
+   "parameter": "Passing width, robot plus person (m)",
+   "why": "People and robots must pass each other safely.",
+   "recognised_by": "Corridor stretches too narrow for a robot and a person side by side",
+   "rule_type": "pattern",
+   "anchor": "corridor",
+   "unit": "m",
+   "threshold": "RFA: 1.2 a person, 1.8 two robots",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "network",
+   "tested_against": [
+    {
+     "name": "width",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "`width` + a person",
+   "fit": null,
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "rooms",
+    "walls"
+   ],
+   "needs_pipeline": [
+    "07"
+   ],
+   "needs_text": "rooms, walls, pipeline (07)",
+   "rule_status": "Not written",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/I2.png",
+   "rr": {
+    "id": "I2",
+    "parameter": "Passing width, robot plus person (m)",
+    "why": "People and robots must pass each other safely.",
+    "origin": "O1 §4.3, space",
+    "group": "Clearance",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.width"
+    ],
+    "effect": "flag",
+    "directional": false,
+    "unit": "m",
+    "threshold": "RFA: 1.2 a person, 1.8 two robots",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "I3",
+   "was": "P2",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Routes and stairs",
+   "section": "2.2.2",
+   "origin": "Park & Park (2026), passageways",
+   "parameter": "Width at crossing and waiting zones (m)",
+   "why": "Robots need wider spots to wait and give way.",
+   "recognised_by": "Corridor junctions, and the space in front of lifts and entrances where robots wait",
+   "rule_type": "pattern",
+   "anchor": "corridor",
+   "unit": "m",
+   "threshold": "PP 2.0 / 2.2 / 2.4",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "network",
+   "tested_against": [],
+   "tested_against_text": "I2",
+   "fit": null,
+   "in_ifc": "geometry, zones",
+   "ifc_status": "derivable",
+   "needs": [
+    "rooms",
+    "doors"
+   ],
+   "needs_pipeline": [
+    "10b"
+   ],
+   "needs_text": "rooms, doors, pipeline (10b)",
+   "rule_status": "Not written",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/I3.png",
+   "rr": {
+    "id": "I3",
+    "parameter": "Width at crossing and waiting zones (m)",
+    "why": "Robots need wider spots to wait and give way.",
+    "origin": "Park & Park (2026), passageways",
+    "group": "Clearance",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.width",
+     "bot:Space.use"
+    ],
+    "effect": "flag",
+    "directional": false,
+    "unit": "m",
+    "threshold": "PP 2.0 / 2.2 / 2.4",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "P8",
+   "was": "F10",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Routes and stairs",
+   "section": "2.2.2",
+   "origin": "this framework",
+   "parameter": "Furniture and fittings in circulation space",
+   "why": "Furniture narrows the space a robot can actually use.",
+   "recognised_by": "Furniture and fittings inside circulation rooms",
+   "rule_type": "pattern",
+   "anchor": "corridor",
+   "unit": null,
+   "threshold": "none",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "network",
+   "tested_against": [
+    {
+     "name": "width",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `width` + 2 margin",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "width",
+    "sides": 2,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "furniture geometry: 0 to 746 items per building",
+   "ifc_status": "pipeline",
+   "needs": [
+    "furniture",
+    "rooms"
+   ],
+   "needs_pipeline": [
+    "07",
+    "10b"
+   ],
+   "needs_text": "furniture, rooms, pipeline (07, 10b)",
+   "rule_status": "Written (step 07, as obstacles)",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "P8",
+    "parameter": "Furniture and fittings in circulation space",
+    "why": "Furniture narrows the space a robot can actually use.",
+    "origin": "this framework",
+    "group": "Clearance",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [
+     "elt:Furniture.kind"
+    ],
+    "spaceAttribute": [
+     "bot:Space.width"
+    ],
+    "robotAttribute": "width",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "threshold": "none",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "pipeline"
+   }
+  },
+  {
+   "id": "S4",
+   "was": "F3",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Routes and stairs",
+   "section": "2.2.2",
+   "origin": "this framework",
+   "parameter": "Stair width and landing size (m)",
+   "why": "Narrow stairs and landings leave no room to turn.",
+   "recognised_by": "The clear width of each flight and the depth of each landing",
+   "rule_type": "pattern",
+   "anchor": "stair",
+   "unit": "m",
+   "threshold": "ANYmal D needs stairs ≥ 0.8 m wide; codes set landing depth ≥ the stair width",
+   "threshold_sources": [
+    "Robot capability",
+    "Human code"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "width",
+     "in_step_00": true
+    },
+    {
+     "name": "depth",
+     "in_step_00": true
+    },
+    {
+     "name": "turning_diameter",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `width` + 2 margin, climbers; `depth`, `turning_diameter`",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "width",
+    "sides": 2,
+    "plus": null,
+    "openers": false,
+    "climbers": true,
+    "arms": false
+   },
+   "in_ifc": "geometry only; no stair has a width property",
+   "ifc_status": "derivable",
+   "needs": [
+    "stairs",
+    "walls"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "stairs, walls",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "passage",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "S4",
+    "parameter": "Stair width and landing size (m)",
+    "why": "Narrow stairs and landings leave no room to turn.",
+    "origin": "this framework",
+    "group": "Clearance",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [
+     "elt:Stair.width",
+     "elt:Stair.landingDepth"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "width",
+    "effect": "passage",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "ANYmal D needs stairs ≥ 0.8 m wide; codes set landing depth ≥ the stair width",
+    "thresholdSources": [
+     "Robot capability",
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "P5",
+   "was": "F18",
+   "capability": "Clearance",
+   "part": "building",
+   "group": "Clearance",
+   "subgroup": "Routes and stairs",
+   "section": "2.2.2",
+   "origin": "this framework",
+   "parameter": "Headroom along the route: under stairs, beams, ducts (m)",
+   "why": "Low beams or stair undersides hit tall robots.",
+   "recognised_by": "The lowest element above each route: stair undersides, beams, ducts",
+   "rule_type": "pattern",
+   "anchor": "route",
+   "unit": "m",
+   "threshold": "ADA §307.4 ≥ 2.03 m (public and common areas only); inside homes IRC ≥ 2.032 m (spiral stairs 1.98 m), UK ≥ 2.0 m",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "height",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `height`",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "height",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "stairs",
+    "beams",
+    "slabs"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "stairs, beams, slabs",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/P5.png",
+   "rr": {
+    "id": "P5",
+    "parameter": "Headroom along the route: under stairs, beams, ducts (m)",
+    "why": "Low beams or stair undersides hit tall robots.",
+    "origin": "this framework",
+    "group": "Clearance",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.height"
+    ],
+    "robotAttribute": "height",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "ADA §307.4 ≥ 2.03 m (public and common areas only); inside homes IRC ≥ 2.032 m (spiral stairs 1.98 m), UK ≥ 2.0 m",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "D2",
+   "was": "E3",
+   "capability": "Manoeuvring",
+   "part": "building",
+   "group": "Manoeuvring",
+   "subgroup": "At doors",
+   "section": "2.3.1",
+   "origin": "Park & Park (2026), entrances",
+   "parameter": "Clear floor space in front of and behind a door (m)",
+   "why": "A robot needs room to approach and pass doors.",
+   "recognised_by": "The clear floor area on each side of a door, up to the nearest wall or obstacle",
+   "rule_type": "pattern",
+   "anchor": "door",
+   "unit": "m",
+   "threshold": "PP 1.2 / 1.5 / 1.8",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "depth",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `depth` + margin + swing, openers",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "depth",
+    "sides": 1,
+    "plus": "swing",
+    "openers": true,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "doors",
+    "walls"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "doors, walls",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "doorstep",
+   "directional": true,
+   "image": null,
+   "rr": {
+    "id": "D2",
+    "parameter": "Clear floor space in front of and behind a door (m)",
+    "why": "A robot needs room to approach and pass doors.",
+    "origin": "Park & Park (2026), entrances",
+    "group": "Manoeuvring",
+    "subgroup": "At doors",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "robotAttribute": "depth",
+    "effect": "doorstep",
+    "directional": true,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "PP 1.2 / 1.5 / 1.8",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "D4",
+   "was": "F17",
+   "capability": "Manoeuvring",
+   "part": "building",
+   "group": "Manoeuvring",
+   "subgroup": "At doors",
+   "section": "2.3.1",
+   "origin": "this framework",
+   "parameter": "Pull-side clearance beside the latch (m)",
+   "why": "Pulling a door open needs space beside the latch.",
+   "recognised_by": "The clear wall length beside the latch, on the side a door is pulled from",
+   "rule_type": "pattern",
+   "anchor": "door",
+   "unit": "m",
+   "threshold": "ADA Table 404.2.4.1: 455 mm beyond the latch, 1525 mm deep (front approach) or 610 mm, 1220 mm deep (latch approach); UK ADM: 300 mm beside the leading edge",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "turning_diameter",
+     "in_step_00": true
+    },
+    {
+     "name": "pull",
+     "in_step_00": false
+    }
+   ],
+   "tested_against_text": "`turning_diameter`, `pull`*",
+   "fit": null,
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "doors",
+    "walls"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "doors, walls",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "flag",
+   "directional": true,
+   "image": null,
+   "rr": {
+    "id": "D4",
+    "parameter": "Pull-side clearance beside the latch (m)",
+    "why": "Pulling a door open needs space beside the latch.",
+    "origin": "this framework",
+    "group": "Manoeuvring",
+    "subgroup": "At doors",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": true,
+    "unit": "m",
+    "threshold": "ADA Table 404.2.4.1: 455 mm beyond the latch, 1525 mm deep (front approach) or 610 mm, 1220 mm deep (latch approach); UK ADM: 300 mm beside the leading edge",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "P2",
+   "was": "F37",
+   "capability": "Manoeuvring",
+   "part": "building",
+   "group": "Manoeuvring",
+   "subgroup": "Routes and stairs",
+   "section": "2.3.2",
+   "origin": "this framework",
+   "parameter": "Turning space at doors and dead ends",
+   "why": "A robot must turn around at doors and where a corridor ends.",
+   "recognised_by": "The largest clear circle beside each side of each door, and at the closed end of each dead-end corridor (a circulation space with one way in that serves no unit and holds no stair)",
+   "rule_type": "pattern",
+   "anchor": "door",
+   "unit": null,
+   "threshold": "turning circle: ADA 1525 mm; UK and Singapore 1500 mm; Singapore 2.0 × 1.5 m at a dead end. No robot standard gives one",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "turning_diameter",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `turning_diameter` + 2 margin",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "turning_diameter",
+    "sides": 2,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry; dead ends from the rooms, doors and units",
+   "ifc_status": "derivable",
+   "needs": [
+    "doors",
+    "walls",
+    "rooms"
+   ],
+   "needs_pipeline": [
+    "06c"
+   ],
+   "needs_text": "doors, walls, rooms, pipeline (06c)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": true,
+   "image": "images/P2.png",
+   "rr": {
+    "id": "P2",
+    "parameter": "Turning space at doors and dead ends",
+    "why": "A robot must turn around at doors and where a corridor ends.",
+    "origin": "this framework",
+    "group": "Manoeuvring",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "robotAttribute": "turningDiameter",
+    "effect": "flag",
+    "directional": true,
+    "checkKind": "measure",
+    "op": ">=",
+    "threshold": "turning circle: ADA 1525 mm; UK and Singapore 1500 mm; Singapore 2.0 × 1.5 m at a dead end. No robot standard gives one",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "S3",
+   "was": "R3",
+   "capability": "Manoeuvring",
+   "part": "building",
+   "group": "Manoeuvring",
+   "subgroup": "Routes and stairs",
+   "section": "2.3.2",
+   "origin": "this study, stairs",
+   "parameter": "Stair turns: room to turn round a stair's inner corner on its landing (m)",
+   "why": "A robot turns on the landing, round the stair's inner corner; too small a landing stops it.",
+   "recognised_by": "Every turn on a landing, of any angle (a U for a half-turn, an L for a quarter-turn): 06a reads each stair tread by tread and measures its turning room, the largest arc round the inner corner, through the turn, on one level of the landing; a stepped landing's step is judged as a riser (S1)",
+   "rule_type": "pattern",
+   "anchor": "stair",
+   "unit": "m",
+   "threshold": "codes: a landing at least as deep as the stair is wide (IBC 1011.6, IRC R311.7.6); no robot standard. Fit: the robot's far corners as it turns round the inner corner, a margin each side",
+   "threshold_sources": [
+    "Human code",
+    "Robot capability"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "turn_radius",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `turn_radius`, climbers",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "turn_radius",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": true,
+    "arms": false
+   },
+   "in_ifc": "runs and landings (06a, from geometry)",
+   "ifc_status": "derivable",
+   "needs": [
+    "stairs"
+   ],
+   "needs_pipeline": [
+    "06a"
+   ],
+   "needs_text": "stairs, pipeline (06a)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "S3",
+    "parameter": "Stair turns: room to turn round a stair's inner corner on its landing (m)",
+    "why": "A robot turns on the landing, round the stair's inner corner; too small a landing stops it.",
+    "origin": "this study, stairs",
+    "group": "Manoeuvring",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [
+     "elt:Stair.landingDepth"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "turnRadius",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "codes: a landing at least as deep as the stair is wide (IBC 1011.6, IRC R311.7.6); no robot standard. Fit: the robot's far corners as it turns round the inner corner, a margin each side",
+    "thresholdSources": [
+     "Human code",
+     "Robot capability"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "S7",
+   "was": "F24",
+   "capability": "Manoeuvring",
+   "part": "building",
+   "group": "Manoeuvring",
+   "subgroup": "Routes and stairs",
+   "section": "2.3.2",
+   "origin": "this framework",
+   "parameter": "Door swinging over a stair landing",
+   "why": "A door swinging onto a landing blocks the robot.",
+   "recognised_by": "A door whose swing overlaps a stair landing",
+   "rule_type": "pattern",
+   "anchor": "stair",
+   "unit": null,
+   "threshold": "ICC on IBC 1011.6: a door may not reduce the landing below half its width, and may project ≤ 178 mm when fully open",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "depth",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `depth` + margin + swing, climbers",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "depth",
+    "sides": 1,
+    "plus": "swing",
+    "openers": false,
+    "climbers": true,
+    "arms": false
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "doors",
+    "stairs"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "doors, stairs",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "S7",
+    "parameter": "Door swinging over a stair landing",
+    "why": "A door swinging onto a landing blocks the robot.",
+    "origin": "this framework",
+    "group": "Manoeuvring",
+    "subgroup": "Routes and stairs",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "robotAttribute": "depth",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "threshold": "ICC on IBC 1011.6: a door may not reduce the landing below half its width, and may project ≤ 178 mm when fully open",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "L3",
+   "was": "L2",
+   "capability": "Manoeuvring",
+   "part": "building",
+   "group": "Manoeuvring",
+   "subgroup": "Lifts",
+   "section": "2.3.3",
+   "origin": "Park & Park (2026), lifts",
+   "parameter": "Clear space in front of the lift (m × m)",
+   "why": "A robot needs room to wait at the lift, queue and turn.",
+   "recognised_by": "The clear floor area in front of each lift door, across the lobby it opens onto",
+   "rule_type": "pattern",
+   "anchor": "lift",
+   "unit": "m × m",
+   "threshold": "PP 1.4 × 1.4 / 1.5 × 1.5; lobby width ≥ 1.2",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "turning_diameter",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `turning_diameter` + 2 margin",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "turning_diameter",
+    "sides": 2,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "lift doors",
+    "walls"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "lift doors, walls",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/L3.png",
+   "rr": {
+    "id": "L3",
+    "parameter": "Clear space in front of the lift (m × m)",
+    "why": "A robot needs room to wait at the lift, queue and turn.",
+    "origin": "Park & Park (2026), lifts",
+    "group": "Manoeuvring",
+    "subgroup": "Lifts",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.use"
+    ],
+    "robotAttribute": "turningDiameter",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m × m",
+    "threshold": "PP 1.4 × 1.4 / 1.5 × 1.5; lobby width ≥ 1.2",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "L4",
+   "was": "L3",
+   "capability": "Manoeuvring",
+   "part": "building",
+   "group": "Manoeuvring",
+   "subgroup": "Lifts",
+   "section": "2.3.3",
+   "origin": "Park & Park (2026), lifts",
+   "parameter": "Lift car interior, W × D (m)",
+   "why": "The car must hold the robot and passengers.",
+   "recognised_by": "Every lift car",
+   "rule_type": "element",
+   "anchor": "lift",
+   "unit": "m",
+   "threshold": "PP 1.6 × 1.35 / 1.6 × 1.4; RFA A 1.8 × 1.7, B 1.4 × 1.35 (one robot per car, riding with people)",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "width",
+     "in_step_00": true
+    },
+    {
+     "name": "depth",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "`width`, `depth`",
+   "fit": null,
+   "in_ifc": "`IfcTransportElement`: none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/L4.png",
+   "rr": {
+    "id": "L4",
+    "parameter": "Lift car interior, W × D (m)",
+    "why": "The car must hold the robot and passengers.",
+    "origin": "Park & Park (2026), lifts",
+    "group": "Manoeuvring",
+    "subgroup": "Lifts",
+    "elementAttribute": [
+     "elt:Lift.carWidth",
+     "elt:Lift.carDepth"
+    ],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "unit": "m",
+    "threshold": "PP 1.6 × 1.35 / 1.6 × 1.4; RFA A 1.8 × 1.7, B 1.4 × 1.35 (one robot per car, riding with people)",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "D5",
+   "was": "F36",
+   "capability": "Operating",
+   "part": "building",
+   "group": "Operating",
+   "subgroup": "Doors",
+   "section": "2.4.1",
+   "origin": "this framework",
+   "parameter": "Door operation: opening, manual, automatic, automatic with an API, revolving, fire door",
+   "why": "A closed leaf stops every robot that can't open it.",
+   "recognised_by": "Every door: no leaf (a doorway, a recovered opening, a storefront panel); a leaf with no drive (manual); a drive (automatic); a drive a robot can call (automatic with an API); a revolving door; a fire-rated door (self-closing, or held open on a release). Sliding and folding doors go by their drive. A leaf whose drive isn't recorded is unknown",
+   "rule_type": "element",
+   "anchor": "door",
+   "unit": null,
+   "threshold": "none: an ability, not a number. Per class, by its door access: no leaf (an opening) passes every class; a manual leaf or a self-closing fire door only a class with an arm; an automatic door with an API a class that calls it; a revolving door none. A sensor-operated automatic door is untested for every class: door sensors are specified for people, and no source shows they detect robots (sources, 2026-11-15)",
+   "threshold_sources": [
+    "Robot capability"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "door_access",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit `door_access`: open_only passes opening, fails automatic with an API, manual, fire door, revolving; api passes opening, automatic with an API, fails manual, fire door, revolving; manual passes opening, manual, fire door, fails revolving",
+   "fit": {
+    "kind": "ability",
+    "from": "door_access",
+    "passes": {
+     "open_only": [
+      "opening"
+     ],
+     "api": [
+      "opening",
+      "automatic with an API"
+     ],
+     "manual": [
+      "opening",
+      "manual",
+      "fire door"
+     ]
+    },
+    "fails": {
+     "open_only": [
+      "automatic with an API",
+      "manual",
+      "fire door",
+      "revolving"
+     ],
+     "api": [
+      "manual",
+      "fire door",
+      "revolving"
+     ],
+     "manual": [
+      "revolving"
+     ]
+    },
+    "climbers": false
+   },
+   "in_ifc": "doorways (no leaf, from 05) and `OperationType` (60% of doors: swing, sliding, revolving) say a lot; `HasDrive` (empty on all 2,435 doors) and `FireRating` (1 door) say almost nothing, so most leaves are unknown",
+   "ifc_status": "derivable",
+   "needs": [
+    "doors"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "doors",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "flag",
+   "directional": true,
+   "image": null,
+   "rr": {
+    "id": "D5",
+    "parameter": "Door operation: opening, manual, automatic, automatic with an API, revolving, fire door",
+    "why": "A closed leaf stops every robot that can't open it.",
+    "origin": "this framework",
+    "group": "Operating",
+    "subgroup": "Doors",
+    "elementAttribute": [
+     "elt:Door.operation"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "doorAccess",
+    "effect": "flag",
+    "directional": true,
+    "checkKind": "ability",
+    "op": "in",
+    "threshold": "none: an ability, not a number. Per class, by its door access: no leaf (an opening) passes every class; a manual leaf or a self-closing fire door only a class with an arm; an automatic door with an API a class that calls it; a revolving door none. A sensor-operated automatic door is untested for every class: door sensors are specified for people, and no source shows they detect robots (sources, 2026-11-15)",
+    "thresholdSources": [
+     "Robot capability"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "D6",
+   "was": "F12",
+   "capability": "Operating",
+   "part": "building",
+   "group": "Operating",
+   "subgroup": "Doors",
+   "section": "2.4.1",
+   "origin": "this framework",
+   "parameter": "Door opening force (N)",
+   "why": "Heavy doors exceed what a robot can push.",
+   "recognised_by": "Every manual door on a route",
+   "rule_type": "element",
+   "anchor": "door",
+   "unit": "N",
+   "threshold": "ADA §404.2.9 ≤ 22.2 N (5 lbf) for interior hinged, sliding and folding doors; **fire and exterior doors and latch release are exempt**. UK ADM: ≤ 30 N from 0–30°, ≤ 22.5 N from 30–60°",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "push_force",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≤ `push_force`, arms only",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "push_force",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": true
+   },
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "flag",
+   "directional": true,
+   "image": null,
+   "rr": {
+    "id": "D6",
+    "parameter": "Door opening force (N)",
+    "why": "Heavy doors exceed what a robot can push.",
+    "origin": "this framework",
+    "group": "Operating",
+    "subgroup": "Doors",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "robotAttribute": "pushForce",
+    "effect": "flag",
+    "directional": true,
+    "checkKind": "measure",
+    "op": "<=",
+    "unit": "N",
+    "threshold": "ADA §404.2.9 ≤ 22.2 N (5 lbf) for interior hinged, sliding and folding doors; **fire and exterior doors and latch release are exempt**. UK ADM: ≤ 30 N from 0–30°, ≤ 22.5 N from 30–60°",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "D7",
+   "was": "F13",
+   "capability": "Operating",
+   "part": "building",
+   "group": "Operating",
+   "subgroup": "Doors",
+   "section": "2.4.1",
+   "origin": "this framework",
+   "parameter": "Door closing time (s)",
+   "why": "Fast-closing doors shut on a robot mid-passage.",
+   "recognised_by": "Every door with a closer on a route",
+   "rule_type": "element",
+   "anchor": "door",
+   "unit": "s",
+   "threshold": "ADA §404.2.8.1 ≥ 5 s from 90° to 12° (spring hinges ≥ 1.5 s from 70°)",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "speed",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "`speed`",
+   "fit": null,
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "D7",
+    "parameter": "Door closing time (s)",
+    "why": "Fast-closing doors shut on a robot mid-passage.",
+    "origin": "this framework",
+    "group": "Operating",
+    "subgroup": "Doors",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "unit": "s",
+    "threshold": "ADA §404.2.8.1 ≥ 5 s from 90° to 12° (spring hinges ≥ 1.5 s from 70°)",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "L7",
+   "was": "L6",
+   "capability": "Operating",
+   "part": "building",
+   "group": "Operating",
+   "subgroup": "Lifts",
+   "section": "2.4.2",
+   "origin": "Park & Park (2026), lifts",
+   "parameter": "Lift with an API (share of lifts)",
+   "why": "A connected lift lets a robot ride without buttons.",
+   "recognised_by": "Every lift with an interface a robot can call",
+   "rule_type": "element",
+   "anchor": "lift",
+   "unit": "share of lifts",
+   "threshold": "PP ≥ 1 / ≥ 50% / 100%",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "lift_access",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "`lift_access`",
+   "fit": null,
+   "in_ifc": "`Pset_RobotReadiness`",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "L7",
+    "parameter": "Lift with an API (share of lifts)",
+    "why": "A connected lift lets a robot ride without buttons.",
+    "origin": "Park & Park (2026), lifts",
+    "group": "Operating",
+    "subgroup": "Lifts",
+    "elementAttribute": [
+     "elt:Lift.hasAPI"
+    ],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "unit": "share of lifts",
+    "threshold": "PP ≥ 1 / ≥ 50% / 100%",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "L8",
+   "was": "I1",
+   "capability": "Operating",
+   "part": "building",
+   "group": "Operating",
+   "subgroup": "Lifts",
+   "section": "2.4.2",
+   "origin": "interfaces (Jabi, 2026-11-03)",
+   "parameter": "Lift call button at each landing: height and position",
+   "why": "Robots without arms cannot call the lift.",
+   "recognised_by": "Every lift's call panel, on each landing it serves",
+   "rule_type": "element",
+   "anchor": "lift",
+   "unit": null,
+   "threshold": "none",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "lift_access",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit `lift_access`: buttons passes buttons; api fails buttons; none fails buttons",
+   "fit": {
+    "kind": "ability",
+    "from": "lift_access",
+    "passes": {
+     "buttons": [
+      "buttons"
+     ],
+     "api": [],
+     "none": []
+    },
+    "fails": {
+     "buttons": [],
+     "api": [
+      "buttons"
+     ],
+     "none": [
+      "buttons"
+     ]
+    },
+    "climbers": false
+   },
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "flag",
+   "directional": true,
+   "image": null,
+   "rr": {
+    "id": "L8",
+    "parameter": "Lift call button at each landing: height and position",
+    "why": "Robots without arms cannot call the lift.",
+    "origin": "interfaces (Jabi, 2026-11-03)",
+    "group": "Operating",
+    "subgroup": "Lifts",
+    "elementAttribute": [
+     "elt:Lift.callButtonHeight"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "liftAccess",
+    "effect": "flag",
+    "directional": true,
+    "checkKind": "ability",
+    "op": "in",
+    "threshold": "none",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "L9",
+   "was": null,
+   "capability": "Operating",
+   "part": "building",
+   "group": "Operating",
+   "subgroup": "Lifts",
+   "section": "2.4.2",
+   "origin": "interfaces (Jabi, 2026-11-03)",
+   "parameter": "Lift car buttons and door openers: height and position",
+   "why": "Inside the car a robot must choose its floor.",
+   "recognised_by": "Every lift car's floor buttons and door-open button",
+   "rule_type": "element",
+   "anchor": "lift",
+   "unit": null,
+   "threshold": "none",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "lift_access",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit `lift_access`: buttons passes buttons; api fails buttons; none fails buttons",
+   "fit": {
+    "kind": "ability",
+    "from": "lift_access",
+    "passes": {
+     "buttons": [
+      "buttons"
+     ],
+     "api": [],
+     "none": []
+    },
+    "fails": {
+     "buttons": [],
+     "api": [
+      "buttons"
+     ],
+     "none": [
+      "buttons"
+     ]
+    },
+    "climbers": false
+   },
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (02d); survey only",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "L9",
+    "parameter": "Lift car buttons and door openers: height and position",
+    "why": "Inside the car a robot must choose its floor.",
+    "origin": "interfaces (Jabi, 2026-11-03)",
+    "group": "Operating",
+    "subgroup": "Lifts",
+    "elementAttribute": [
+     "elt:Lift.carButtonHeight"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "liftAccess",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "ability",
+    "op": "in",
+    "threshold": "none",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "E2",
+   "was": "I2",
+   "capability": "Operating",
+   "part": "building",
+   "group": "Operating",
+   "subgroup": "Access control",
+   "section": "2.4.3",
+   "origin": "interfaces (Jabi, 2026-11-03)",
+   "parameter": "Access control: card readers, intercoms, fobs",
+   "why": "Robots need credentials to get through controlled doors.",
+   "recognised_by": "Every door or gate with a reader or intercom",
+   "rule_type": "element",
+   "anchor": "door",
+   "unit": null,
+   "threshold": "none",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "door_access",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit `door_access`: open_only fails access control; manual fails access control",
+   "fit": {
+    "kind": "ability",
+    "from": "door_access",
+    "passes": {
+     "open_only": [],
+     "manual": []
+    },
+    "fails": {
+     "open_only": [
+      "access control"
+     ],
+     "manual": [
+      "access control"
+     ]
+    },
+    "climbers": false
+   },
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "flag",
+   "directional": true,
+   "image": "images/E2.png",
+   "rr": {
+    "id": "E2",
+    "parameter": "Access control: card readers, intercoms, fobs",
+    "why": "Robots need credentials to get through controlled doors.",
+    "origin": "interfaces (Jabi, 2026-11-03)",
+    "group": "Operating",
+    "subgroup": "Access control",
+    "elementAttribute": [
+     "elt:Door.access"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "doorAccess",
+    "effect": "flag",
+    "directional": true,
+    "checkKind": "ability",
+    "op": "in",
+    "threshold": "none",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "E3",
+   "was": "I3",
+   "capability": "Operating",
+   "part": "building",
+   "group": "Operating",
+   "subgroup": "Access control",
+   "section": "2.4.3",
+   "origin": "interfaces (Jabi, 2026-11-03)",
+   "parameter": "Locked doors, including each building's front door",
+   "why": "A locked door stops a robot without access rights.",
+   "recognised_by": "Every door that is locked, including the building's front door",
+   "rule_type": "element",
+   "anchor": "door",
+   "unit": null,
+   "threshold": "none",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "door_access",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit `door_access`: open_only fails locked; manual fails locked",
+   "fit": {
+    "kind": "ability",
+    "from": "door_access",
+    "passes": {
+     "open_only": [],
+     "manual": []
+    },
+    "fails": {
+     "open_only": [
+      "locked"
+     ],
+     "manual": [
+      "locked"
+     ]
+    },
+    "climbers": false
+   },
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/doors-interfaces.md",
+   "role": "flag",
+   "directional": true,
+   "image": "images/E3.png",
+   "rr": {
+    "id": "E3",
+    "parameter": "Locked doors, including each building's front door",
+    "why": "A locked door stops a robot without access rights.",
+    "origin": "interfaces (Jabi, 2026-11-03)",
+    "group": "Operating",
+    "subgroup": "Access control",
+    "elementAttribute": [
+     "elt:Door.access"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "doorAccess",
+    "effect": "flag",
+    "directional": true,
+    "checkKind": "ability",
+    "op": "in",
+    "threshold": "none",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "F3",
+   "was": "P6",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Surfaces, glazing and walls",
+   "section": "2.5.1",
+   "origin": "Park & Park (2026), passageways",
+   "parameter": "Floor finish reflectivity",
+   "why": "Shiny floors confuse cameras and depth sensors.",
+   "recognised_by": "Every floor finish on a route",
+   "rule_type": "element",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "PP low / non-reflective",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "operational",
+   "tested_against": [],
+   "tested_against_text": "reported",
+   "fit": null,
+   "in_ifc": "material name",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/F3.png",
+   "rr": {
+    "id": "F3",
+    "parameter": "Floor finish reflectivity",
+    "why": "Shiny floors confuse cameras and depth sensors.",
+    "origin": "Park & Park (2026), passageways",
+    "group": "Perception",
+    "subgroup": "Surfaces, glazing and walls",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.floorFinish"
+    ],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "PP low / non-reflective",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "F4",
+   "was": "F27",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Surfaces, glazing and walls",
+   "section": "2.5.1",
+   "origin": "this framework",
+   "parameter": "Dark floors, gratings and floor drains",
+   "why": "Dark floors and gratings look like holes to sensors.",
+   "recognised_by": "Dark finishes, gratings and drains in floors on a route",
+   "rule_type": "element",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "flag; gap width vs wheel. ADA: openings pass no 13 mm sphere, elongated ones across the direction of travel",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "max_gap",
+     "in_step_00": true
+    },
+    {
+     "name": "wheel_diameter",
+     "in_step_00": false
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_gap`; `wheel_diameter`*",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_gap",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "material; gratings absent",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/F4.png",
+   "rr": {
+    "id": "F4",
+    "parameter": "Dark floors, gratings and floor drains",
+    "why": "Dark floors and gratings look like holes to sensors.",
+    "origin": "this framework",
+    "group": "Perception",
+    "subgroup": "Surfaces, glazing and walls",
+    "elementAttribute": [
+     "elt:Fixture.kind"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "maxGap",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "threshold": "flag; gap width vs wheel. ADA: openings pass no 13 mm sphere, elongated ones across the direction of travel",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "W1",
+   "was": "H2",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Surfaces, glazing and walls",
+   "section": "2.5.1",
+   "origin": "O1 §4.3, hazards",
+   "parameter": "Glazing on the route: glass doors, partitions, curtain walls",
+   "why": "Lidar sees through glass and may drive into it.",
+   "recognised_by": "Glass doors, glazed partitions and curtain walls along a route",
+   "rule_type": "pattern",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "flag. UK ADK glazing markings sit at 850–1000 and 1400–1600 mm, above a robot's LiDAR; Pudu: glass, mirror or pure black at 16–22 cm disturbs it",
+   "threshold_sources": [
+    "Human code",
+    "Robot capability"
+   ],
+   "threshold_source": "Robot capability",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "detects_glass",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit `detects_glass`: true passes glazing",
+   "fit": {
+    "kind": "ability",
+    "from": "detects_glass",
+    "passes": {
+     "true": [
+      "glazing"
+     ]
+    },
+    "fails": {
+     "true": []
+    },
+    "climbers": false
+   },
+   "in_ifc": "124 doors named \"glass\", windows, curtain walls",
+   "ifc_status": "derivable",
+   "needs": [
+    "glazing"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "glazing",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "W1",
+    "parameter": "Glazing on the route: glass doors, partitions, curtain walls",
+    "why": "Lidar sees through glass and may drive into it.",
+    "origin": "O1 §4.3, hazards",
+    "group": "Perception",
+    "subgroup": "Surfaces, glazing and walls",
+    "elementAttribute": [
+     "elt:Door.material",
+     "elt:Wall.material"
+    ],
+    "spaceAttribute": [],
+    "robotAttribute": "detectsGlass",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "ability",
+    "op": "in",
+    "threshold": "flag. UK ADK glazing markings sit at 850–1000 and 1400–1600 mm, above a robot's LiDAR; Pudu: glass, mirror or pure black at 16–22 cm disturbs it",
+    "thresholdSources": [
+     "Human code",
+     "Robot capability"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "W2",
+   "was": "F26",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Surfaces, glazing and walls",
+   "section": "2.5.1",
+   "origin": "this framework",
+   "parameter": "Mirrors and reflective walls",
+   "why": "Mirrors show sensors phantom spaces that are not there.",
+   "recognised_by": "Mirrors and reflective wall finishes along a route",
+   "rule_type": "element",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "flag",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "spatial",
+   "tested_against": [],
+   "tested_against_text": "reported",
+   "fit": null,
+   "in_ifc": "material names",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "W2",
+    "parameter": "Mirrors and reflective walls",
+    "why": "Mirrors show sensors phantom spaces that are not there.",
+    "origin": "this framework",
+    "group": "Perception",
+    "subgroup": "Surfaces, glazing and walls",
+    "elementAttribute": [
+     "elt:Wall.finish"
+    ],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "flag",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "W3",
+   "was": "F25",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Surfaces, glazing and walls",
+   "section": "2.5.1",
+   "origin": "this framework",
+   "parameter": "Long uniform corridors",
+   "why": "Featureless corridors make robots lose their position.",
+   "recognised_by": "A corridor longer than a set length with no openings or features along it",
+   "rule_type": "pattern",
+   "anchor": "corridor",
+   "unit": null,
+   "threshold": "robots' SLAM loses position in them; none in any standard; a thesis parameter (Pudu asks for a marker about every 2 m)",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "network",
+   "tested_against": [],
+   "tested_against_text": "reported",
+   "fit": null,
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "rooms",
+    "walls",
+    "doors"
+   ],
+   "needs_pipeline": [
+    "10b"
+   ],
+   "needs_text": "rooms, walls, doors, pipeline (10b)",
+   "rule_status": "Not written",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "W3",
+    "parameter": "Long uniform corridors",
+    "why": "Featureless corridors make robots lose their position.",
+    "origin": "this framework",
+    "group": "Perception",
+    "subgroup": "Surfaces, glazing and walls",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "robots' SLAM loses position in them; none in any standard; a thesis parameter (Pudu asks for a marker about every 2 m)",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "P9",
+   "was": "F20",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Overhanging elements",
+   "section": "2.5.2",
+   "origin": "this framework",
+   "parameter": "Overhanging elements: tables, shelves, wall cabinets",
+   "why": "Sensors can miss objects overhanging at robot height.",
+   "recognised_by": "Furniture or fittings that project over a route between knee and head height",
+   "rule_type": "pattern",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "ADA §307.2: ≤ 100 mm projection for leading edges between 0.685 and 2.03 m. A 2D laser sees only its own scan plane, so table tops above it are missed",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "network",
+   "tested_against": [
+    {
+     "name": "sensor_height",
+     "in_step_00": false
+    },
+    {
+     "name": "height",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "`sensor_height`*, `height`",
+   "fit": null,
+   "in_ifc": "3D geometry (step 07 cuts obstacles at one height only)",
+   "ifc_status": "derivable",
+   "needs": [
+    "furniture"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "furniture",
+   "rule_status": "Not written",
+   "sources_file": "building-features-sources/height-stairs.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "P9",
+    "parameter": "Overhanging elements: tables, shelves, wall cabinets",
+    "why": "Sensors can miss objects overhanging at robot height.",
+    "origin": "this framework",
+    "group": "Perception",
+    "subgroup": "Overhanging elements",
+    "elementAttribute": [
+     "elt:Fixture.height",
+     "elt:Fixture.projection"
+    ],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "ADA §307.2: ≤ 100 mm projection for leading edges between 0.685 and 2.03 m. A 2D laser sees only its own scan plane, so table tops above it are missed",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "V3",
+   "was": "X1",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Positioning and communication",
+   "section": "2.5.3",
+   "origin": "outside the method, recorded only",
+   "parameter": "Wireless coverage",
+   "why": "Robots need network coverage to call lifts and doors.",
+   "recognised_by": "Wireless coverage along each route",
+   "rule_type": "element",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "none; recorded only. CORE's most heavily weighted item (18 of 176 marks, confirmed in Jung et al. 2023); no standard gives a number; not spatial",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "operational",
+   "tested_against": [],
+   "tested_against_text": "none",
+   "fit": null,
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "V3",
+    "parameter": "Wireless coverage",
+    "why": "Robots need network coverage to call lifts and doors.",
+    "origin": "outside the method, recorded only",
+    "group": "Perception",
+    "subgroup": "Positioning and communication",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "none; recorded only. CORE's most heavily weighted item (18 of 176 marks, confirmed in Jung et al. 2023); no standard gives a number; not spatial",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "V4",
+   "was": "X2",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Positioning and communication",
+   "section": "2.5.3",
+   "origin": "outside the method, recorded only",
+   "parameter": "Positioning infrastructure (markers, beacons)",
+   "why": "Markers and beacons help robots know where they are.",
+   "recognised_by": "Markers or beacons along each route",
+   "rule_type": "element",
+   "anchor": "route",
+   "unit": "markers, beacons",
+   "threshold": "none; recorded only. CORE item; not spatial",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "operational",
+   "tested_against": [],
+   "tested_against_text": "none",
+   "fit": null,
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "V4",
+    "parameter": "Positioning infrastructure (markers, beacons)",
+    "why": "Markers and beacons help robots know where they are.",
+    "origin": "outside the method, recorded only",
+    "group": "Perception",
+    "subgroup": "Positioning and communication",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "unit": "markers, beacons",
+    "threshold": "none; recorded only. CORE item; not spatial",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "V5",
+   "was": "F29",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Positioning and communication",
+   "section": "2.5.3",
+   "origin": "this framework",
+   "parameter": "Unit door identifiable on site: a legible unit number at each front door",
+   "why": "A robot that arrives with only an address finds the door by reading it; one given the building's graph knows it already.",
+   "recognised_by": "Each unit's front door, by a site survey",
+   "rule_type": "element",
+   "anchor": "unit door",
+   "unit": null,
+   "threshold": "ADA §703.4 (to check): room identification on the latch side, characters about 1.2–1.5 m above the floor; applies only to a class that finds its destination by signs",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "finds_destination",
+     "in_step_00": true
+    },
+    {
+     "name": "sensor_height",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "`finds_destination` = signs; `sensor_height` sees the sign's band",
+   "fit": null,
+   "in_ifc": "not in any model: a site survey (IfcDoor.Tag is a model label, not the sign)",
+   "ifc_status": "not_in_ifc",
+   "needs": [
+    "doors"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "doors",
+   "rule_status": "N/A for map-led classes (06d)",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": true,
+   "image": null,
+   "rr": {
+    "id": "V5",
+    "parameter": "Unit door identifiable on site: a legible unit number at each front door",
+    "why": "A robot that arrives with only an address finds the door by reading it; one given the building's graph knows it already.",
+    "origin": "this framework",
+    "group": "Perception",
+    "subgroup": "Positioning and communication",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": true,
+    "threshold": "ADA §703.4 (to check): room identification on the latch side, characters about 1.2–1.5 m above the floor; applies only to a class that finds its destination by signs",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "V6",
+   "was": "X3",
+   "capability": "Perception",
+   "part": "building",
+   "group": "Perception",
+   "subgroup": "Positioning and communication",
+   "section": "2.5.3",
+   "origin": "outside the method, recorded only",
+   "parameter": "Lighting level",
+   "why": "Cameras need enough light to see the route.",
+   "recognised_by": "Light level along each route",
+   "rule_type": "element",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "none; recorded only. RFA ≥ 1 lx at markers; not spatial",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "operational",
+   "tested_against": [],
+   "tested_against_text": "none",
+   "fit": null,
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "V6",
+    "parameter": "Lighting level",
+    "why": "Cameras need enough light to see the route.",
+    "origin": "outside the method, recorded only",
+    "group": "Perception",
+    "subgroup": "Positioning and communication",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "none; recorded only. RFA ≥ 1 lx at markers; not spatial",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "F1",
+   "was": "P4",
+   "capability": "Traction",
+   "part": "building",
+   "group": "Traction",
+   "subgroup": "Floor surfaces",
+   "section": "2.6.1",
+   "origin": "Park & Park (2026), passageways",
+   "parameter": "Floor friction",
+   "why": "Slippery floors make wheels slip and robots lose control.",
+   "recognised_by": "Every floor finish on a route",
+   "rule_type": "element",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "PP ≥ 0.4 (≥ 0.75 on slopes); RFA CSR ≥ 0.4",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "operational",
+   "tested_against": [],
+   "tested_against_text": "reported",
+   "fit": null,
+   "in_ifc": "material only",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "F1",
+    "parameter": "Floor friction",
+    "why": "Slippery floors make wheels slip and robots lose control.",
+    "origin": "Park & Park (2026), passageways",
+    "group": "Traction",
+    "subgroup": "Floor surfaces",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.floorFinish"
+    ],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "PP ≥ 0.4 (≥ 0.75 on slopes); RFA CSR ≥ 0.4",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "F2",
+   "was": "P5",
+   "capability": "Traction",
+   "part": "building",
+   "group": "Traction",
+   "subgroup": "Floor surfaces",
+   "section": "2.6.1",
+   "origin": "Park & Park (2026), passageways",
+   "parameter": "Grout and joint spacing (mm)",
+   "why": "Wide joints catch small wheels and jolt payloads.",
+   "recognised_by": "Every tiled floor finish on a route",
+   "rule_type": "element",
+   "anchor": "route",
+   "unit": "mm",
+   "threshold": "PP ≤ 10 / ≤ 5; RFA < 10; ADA openings pass no 13 mm sphere",
+   "threshold_sources": [
+    "Robot standard",
+    "Human code"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "operational",
+   "tested_against": [
+    {
+     "name": "max_gap",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_gap`",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_gap",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "none",
+   "ifc_status": "not_in_ifc",
+   "needs": [],
+   "needs_pipeline": [],
+   "needs_text": "— (not in IFC: survey, specification or `Pset_RobotReadiness`)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/F2.png",
+   "rr": {
+    "id": "F2",
+    "parameter": "Grout and joint spacing (mm)",
+    "why": "Wide joints catch small wheels and jolt payloads.",
+    "origin": "Park & Park (2026), passageways",
+    "group": "Traction",
+    "subgroup": "Floor surfaces",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "robotAttribute": "maxGap",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "unit": "mm",
+    "threshold": "PP ≤ 10 / ≤ 5; RFA < 10; ADA openings pass no 13 mm sphere",
+    "thresholdSources": [
+     "Robot standard",
+     "Human code"
+    ],
+    "dataSource": "survey"
+   }
+  },
+  {
+   "id": "F5",
+   "was": "F28",
+   "capability": "Traction",
+   "part": "building",
+   "group": "Traction",
+   "subgroup": "Floor surfaces",
+   "section": "2.6.1",
+   "origin": "this framework",
+   "parameter": "Floor transitions: carpet edges, rugs, material changes",
+   "why": "Carpet edges and rugs can snag or stop wheels.",
+   "recognised_by": "A change of floor finish across a route",
+   "rule_type": "pattern",
+   "anchor": "route",
+   "unit": null,
+   "threshold": "ADA: carpet pile ≤ 13 mm, trimmed edges; level changes ≤ 6 mm",
+   "threshold_sources": [
+    "Human code"
+   ],
+   "threshold_source": "Human code",
+   "evaluation": "element",
+   "tested_against": [
+    {
+     "name": "max_step",
+     "in_step_00": true
+    },
+    {
+     "name": "wheel_diameter",
+     "in_step_00": false
+    }
+   ],
+   "tested_against_text": "fit ≤ `max_step`; `wheel_diameter`*",
+   "fit": {
+    "kind": "measure",
+    "op": "<=",
+    "from": "max_step",
+    "sides": 0,
+    "plus": null,
+    "openers": false,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "material per space",
+   "ifc_status": "derivable",
+   "needs": [
+    "floor coverings or materials",
+    "rooms"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "floor coverings or materials, rooms",
+   "rule_status": "Written (06d; no model has coverings)",
+   "sources_file": "building-features-sources/floors-perception-hazards.md",
+   "role": "flag",
+   "directional": false,
+   "image": "images/F5.png",
+   "rr": {
+    "id": "F5",
+    "parameter": "Floor transitions: carpet edges, rugs, material changes",
+    "why": "Carpet edges and rugs can snag or stop wheels.",
+    "origin": "this framework",
+    "group": "Traction",
+    "subgroup": "Floor surfaces",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.floorFinish"
+    ],
+    "robotAttribute": "maxStep",
+    "effect": "flag",
+    "directional": false,
+    "checkKind": "measure",
+    "op": "<=",
+    "threshold": "ADA: carpet pile ≤ 13 mm, trimmed edges; level changes ≤ 6 mm",
+    "thresholdSources": [
+     "Human code"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "E4",
+   "was": "F30",
+   "capability": "Delivery",
+   "part": "building",
+   "group": "Delivery",
+   "subgroup": "At the unit door",
+   "section": "2.7.1",
+   "origin": "this framework",
+   "parameter": "Space outside each unit door, to wait or leave a parcel (m)",
+   "why": "The robot needs space to wait or leave parcels.",
+   "recognised_by": "The clear floor area outside each unit door",
+   "rule_type": "pattern",
+   "anchor": "unit door",
+   "unit": "m",
+   "threshold": "like D2",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "spatial",
+   "tested_against": [
+    {
+     "name": "depth",
+     "in_step_00": true
+    },
+    {
+     "name": "turning_diameter",
+     "in_step_00": true
+    }
+   ],
+   "tested_against_text": "fit ≥ `depth` + margin + swing, openers; `turning_diameter`",
+   "fit": {
+    "kind": "measure",
+    "op": ">=",
+    "from": "depth",
+    "sides": 1,
+    "plus": "swing",
+    "openers": true,
+    "climbers": false,
+    "arms": false
+   },
+   "in_ifc": "geometry",
+   "ifc_status": "derivable",
+   "needs": [
+    "doors",
+    "walls"
+   ],
+   "needs_pipeline": [
+    "10c"
+   ],
+   "needs_text": "doors, walls, pipeline (10c)",
+   "rule_status": "Written (06d)",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "doorstep",
+   "directional": true,
+   "image": "images/E4.png",
+   "rr": {
+    "id": "E4",
+    "parameter": "Space outside each unit door, to wait or leave a parcel (m)",
+    "why": "The robot needs space to wait or leave parcels.",
+    "origin": "this framework",
+    "group": "Delivery",
+    "subgroup": "At the unit door",
+    "elementAttribute": [],
+    "spaceAttribute": [],
+    "robotAttribute": "depth",
+    "effect": "doorstep",
+    "directional": true,
+    "checkKind": "measure",
+    "op": ">=",
+    "unit": "m",
+    "threshold": "like D2",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "V1",
+   "was": "F31",
+   "capability": "Delivery",
+   "part": "building",
+   "group": "Delivery",
+   "subgroup": "Facilities",
+   "section": "2.7.2",
+   "origin": "this framework",
+   "parameter": "Parcel room, lockers, mailroom",
+   "why": "Lockers give a drop-off when doors are unreachable.",
+   "recognised_by": "A room used for parcels, lockers or mail",
+   "rule_type": "element",
+   "anchor": "room",
+   "unit": null,
+   "threshold": "presence",
+   "threshold_sources": [
+    "To be set"
+   ],
+   "threshold_source": "To be set",
+   "evaluation": "element",
+   "tested_against": [],
+   "tested_against_text": "N4",
+   "fit": null,
+   "in_ifc": "room names",
+   "ifc_status": "derivable",
+   "needs": [
+    "named rooms"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "named rooms",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "V1",
+    "parameter": "Parcel room, lockers, mailroom",
+    "why": "Lockers give a drop-off when doors are unreachable.",
+    "origin": "this framework",
+    "group": "Delivery",
+    "subgroup": "Facilities",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.use"
+    ],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "presence",
+    "thresholdSources": [
+     "To be set"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  },
+  {
+   "id": "V2",
+   "was": "F32",
+   "capability": "Delivery",
+   "part": "building",
+   "group": "Delivery",
+   "subgroup": "Facilities",
+   "section": "2.7.2",
+   "origin": "this framework",
+   "parameter": "Robot standby and charging space",
+   "why": "Robots need somewhere to wait and recharge.",
+   "recognised_by": "A room or alcove kept for robots to wait and charge",
+   "rule_type": "pattern",
+   "anchor": "room",
+   "unit": null,
+   "threshold": "CORE item",
+   "threshold_sources": [
+    "Robot standard"
+   ],
+   "threshold_source": "Robot standard",
+   "evaluation": "spatial",
+   "tested_against": [],
+   "tested_against_text": "none",
+   "fit": null,
+   "in_ifc": "space, `IfcOutlet`",
+   "ifc_status": "derivable",
+   "needs": [
+    "named rooms"
+   ],
+   "needs_pipeline": [],
+   "needs_text": "named rooms",
+   "rule_status": "Found (06d); no fit rule yet",
+   "sources_file": "building-features-sources/lifts-circulation-delivery.md",
+   "role": "flag",
+   "directional": false,
+   "image": null,
+   "rr": {
+    "id": "V2",
+    "parameter": "Robot standby and charging space",
+    "why": "Robots need somewhere to wait and recharge.",
+    "origin": "this framework",
+    "group": "Delivery",
+    "subgroup": "Facilities",
+    "elementAttribute": [],
+    "spaceAttribute": [
+     "bot:Space.use"
+    ],
+    "effect": "flag",
+    "directional": false,
+    "threshold": "CORE item",
+    "thresholdSources": [
+     "Robot standard"
+    ],
+    "dataSource": "ifcGeometry"
+   }
+  }
+ ]
+}

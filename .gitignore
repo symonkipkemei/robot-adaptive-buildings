@@ -1,0 +1,24 @@
+# Pipeline results: never commit building data or results.
+outputs/
+*.ifc
+*.rvt
+*.glb
+*.obj
+*.las
+*.laz
+*.e57
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local settings and secrets
+.env
+.env.*
+.claude/
+.vscode/
+.idea/

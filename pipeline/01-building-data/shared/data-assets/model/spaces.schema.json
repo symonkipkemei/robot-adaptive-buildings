@@ -1,0 +1,66 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "spaces.schema.json",
+ "title": "05 spaces.json: a building's rooms and doors",
+ "description": "Written by 05 (utils/spatial_extraction.py) from 04's healed IFC alone; validated before it is written. Lengths in metres, positions in world coordinates (the IFC's frame, and TopologicPy's). Flags (recovered, stair, opening, panel, steps) appear only where they apply: a reader treats a missing one as false, or no steps.",
+ "type": "object",
+ "required": ["ifc", "rooms", "doors"],
+ "additionalProperties": false,
+ "properties": {
+  "ifc": {"type": "string", "description": "The healed IFC's file name."},
+  "rooms": {"type": "array", "items": {"$ref": "#/$defs/room"}},
+  "doors": {"type": "array", "items": {"$ref": "#/$defs/door"}}
+ },
+ "$defs": {
+  "point": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 3},
+  "ring": {"type": "array", "items": {"$ref": "#/$defs/point"}, "minItems": 4},
+  "room_id": {"type": "string", "pattern": "^R.+"},
+  "room": {
+   "type": "object",
+   "required": ["id", "name", "storey", "z", "area", "footprint", "global_id"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"$ref": "#/$defs/room_id", "description": "R + the IfcSpace's Name. Not guaranteed unique: two spaces with one Name share an id (Building G, 2026-11-14)."},
+    "name": {"type": ["string", "null"], "description": "The IfcSpace's LongName, or its Name: 'Room', 'Recovered', 'Recovered stair', or a real name."},
+    "storey": {"type": ["string", "null"], "description": "The storey the space is in, through any containers."},
+    "z": {"type": "number", "description": "Floor height: the lowest point of its body."},
+    "area": {"type": "number", "minimum": 0, "description": "m², of the footprint."},
+    "footprint": {"description": "Outline seen from above: one ring, or one ring per piece for a room in several pieces.",
+                  "oneOf": [{"$ref": "#/$defs/ring"}, {"type": "array", "items": {"$ref": "#/$defs/ring"}, "minItems": 1}]},
+    "global_id": {"type": "string", "description": "The IFC GlobalId."},
+    "recovered": {"const": true, "description": "04 added it (Pset_SpaceRecovery)."},
+    "stair": {"const": true, "description": "A stair core's room: one 04 recovered for a core (Pset_SpaceRecovery.Stair), or any room a stair flight rising at least 1 m stands in."},
+    "lift": {"const": true, "description": "A lift shaft's stop: a room 04 recovered behind a lift's landing doors (Pset_SpaceRecovery.Lift)."}
+   }
+  },
+  "door": {
+   "type": "object",
+   "required": ["id", "name", "storey", "operation", "overall", "clear", "passable", "x", "y", "z", "external", "normal", "rooms"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^D[0-9]+(-[0-9]+)?$",
+           "description": "D + the IFC element's step id; a storefront door panel is D<curtain wall id>-<n>. Later steps read the IFC element from the part before the dash."},
+    "name": {"type": ["string", "null"], "description": "The IFC element's name."},
+    "storey": {"type": ["string", "null"]},
+    "operation": {"type": "string", "description": "OperationType, on the door or its type; '' for a doorway or panel."},
+    "overall": {"type": "number", "minimum": 0, "description": "OverallWidth; a panel's gap length."},
+    "clear": {"type": "number", "minimum": 0, "description": "overall less frame and leaf (0.075 m); the whole width for an opening."},
+    "passable": {"type": "boolean", "description": "False when fixed, or under 1.8 m tall."},
+    "x": {"type": "number"},
+    "y": {"type": "number"},
+    "z": {"type": "number", "description": "Its foot: the lowest point of its body, or of the hole it fills."},
+    "external": {"type": "boolean", "description": "Pset_DoorCommon.IsExternal (a panel: Pset_CurtainWallCommon.IsExternal), as exported."},
+    "normal": {"type": ["array", "null"], "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2,
+               "description": "Unit direction straight through the door, from above: across the short side of its body, the hole it fills, or a panel's gap. Lets later steps find a door's two sides when the IFC gives it no body (doorways, panels)."},
+    "rooms": {"type": "array", "items": {"$ref": "#/$defs/room_id"},
+              "description": "The rooms it joins: within 0.3 m at its level, across the wall within 1 m, or down a short stair (steps). Usually two (internal) or one (outside, cupboard). More than two happens when a thin room beside the door is also within 0.3 m (Building F: 49 doors, 2026-11-14); a repeated id when two IfcSpaces share a Name (Building G: two spaces '1')."},
+    "opening": {"const": true, "description": "Placed by the hole it fills, not by a body: a doorway, a panel or a recovered opening."},
+    "panel": {"const": true, "description": "A storefront's door panel: the gap at a curtain wall's foot."},
+    "recovered": {"const": true, "description": "04 added it in a wall opening (Pset_DoorRecovery)."},
+    "steps": {"type": "object", "minProperties": 1,
+              "propertyNames": {"$ref": "#/$defs/room_id"}, "additionalProperties": {"type": "number"},
+              "description": "On a join down a short stair: room id -> height from the door's foot to that room's floor."}
+   }
+  }
+ }
+}

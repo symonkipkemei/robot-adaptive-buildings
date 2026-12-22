@@ -1,0 +1,108 @@
+{
+ "framework": "O4 - Certification framework",
+ "version": "0.2",
+ "date": "2026-11-29",
+ "unit": "front door x robot class (front doors from 06c, or 06s where the data is labelled)",
+ "gate": [
+  {
+   "id": "G1",
+   "name": "a way in",
+   "passes": "the building has an entrance (06a) and the class passes it (its step, its door)",
+   "else": "not certified for the class; not assessed if no class has a way in"
+  },
+  {
+   "id": "G2",
+   "name": "enough evidence",
+   "passes": "the entrance step and every front door's position are known, not assumed",
+   "else": "the class is capped at Level 2"
+  }
+ ],
+ "pillars": {
+  "A": {
+   "name": "building features tested",
+   "route": "prescriptive",
+   "source": "06d verdicts on the elements of the class's route, read through the knowledge graph (07)",
+   "modes": {
+    "PASS": "pass",
+    "FAIL": "fail",
+    "UNKNOWN": "not scored: data completeness",
+    "NOT_JUDGED": "not scored: no fit rule"
+   },
+   "door_score": "share of route elements passing every feature judged on them",
+   "door_passes": "no route element fails"
+  },
+  "B": {
+   "name": "network features examined",
+   "route": "performance, undisturbed",
+   "source": "06's deliveries (06-simulation/deliveries.py): one robot, there and back",
+   "modes": {
+    "PASS": "pass",
+    "NO_ROUTE": "fail",
+    "NO_TURN": "fail",
+    "TIMEOUT": "fail"
+   },
+   "recorded": [
+    "single route (N1 tests it)",
+    "lifts on the route (N2 tests it)",
+    "narrowest passing width (I2, I3, P1)"
+   ],
+   "door_score": "1 if PASS else 0",
+   "door_passes": "PASS"
+  },
+  "C": {
+   "name": "disruptions induced",
+   "route": "performance, disturbed",
+   "source": "06's deliveries (06-simulation/deliveries.py), one disruption at a time, on the delivery's own route; only doors passing B",
+   "disruptions": "network framework (00-frameworks/network/network.json: disruptions)",
+   "door_score": "share of applicable disruptions survived",
+   "door_passes": "every applicable disruption survived"
+  }
+ },
+ "scores": {
+  "coverage": "share of front doors passing the pillar",
+  "median": "median door score",
+  "worst": "the lowest-scoring door and why",
+  "completeness": "share of feature judgements on the class's routes that are known (reported beside the scores)"
+ },
+ "levels": [
+  {
+   "level": null,
+   "name": "Not assessed",
+   "requires": "no class passes G1 (no way in)"
+  },
+  {
+   "level": 0,
+   "name": "Not certified",
+   "requires": "fails G1, or B coverage below 100%"
+  },
+  {
+   "level": 1,
+   "name": "Served",
+   "requires": "G1; B coverage 100% (on the network A leaves, so every element of every delivery passes A); A's direct-route coverage reported"
+  },
+  {
+   "level": 2,
+   "name": "Resilient",
+   "requires": "Level 1; C coverage 100%"
+  },
+  {
+   "level": 3,
+   "name": "Verified",
+   "requires": "Level 2; G2; data completeness 100%; no feature awaiting a survey"
+  }
+ ],
+ "report": [
+  "certificate (one line per class)",
+  "pillar scores per class",
+  "matrix front doors x classes",
+  "causes ranked",
+  "fixes ranked (06d proposals by door x class pairs unlocked, and the level after)",
+  "evidence (assumptions, unknowns)"
+ ],
+ "reads": {
+  "classes": "robot framework (00-frameworks/robot)",
+  "roles": "building framework (each feature's role, O2 §2)",
+  "thresholds and disruptions": "network framework (00-frameworks/network/network.json)",
+  "runs": "06's deliveries (06-simulation/deliveries.py): certification rates them and runs no robot"
+ }
+}

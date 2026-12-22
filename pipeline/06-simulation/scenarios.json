@@ -1,0 +1,646 @@
+{
+ "about": "O3 \u00a75.3: scenarios for step 13 on the synthetic building. Elements are named as in 01-building-data/synthetic's expected.json ids ('<storey>/<name>'), so a scenario reads the same however the IFC ids change. Times in s, lengths in m. C2, C3 and C5 stop at the vestibule (D3, EC04): the lift and door scenarios start them in the entrance lobby, and deliver to south flats: the north front doors fail E4 for C2 and C3 (1.35 m to wait in, 1.525 m needed) (2026-11-29). Defaults and success thresholds: 00-frameworks/network/network.json.",
+ "framework": "O3 - Dynamic simulation framework (pipeline/00-frameworks/network/network.json)",
+ "case": "SYN - Synthetic Building",
+ "scenarios": [
+  {
+   "id": "SC01",
+   "family": "baseline",
+   "what": "every class to every flat it reaches; nothing happens",
+   "missions": "every class x every flat front door 11 marks reached, from the main entrance",
+   "events": [],
+   "expect": {
+    "delivered": "exactly the flats 11 reaches",
+    "time": "within 1 s of 12's run"
+   }
+  },
+  {
+   "id": "SC02",
+   "family": "element failure",
+   "what": "core A closed from the start; C4 to 4.S3",
+   "missions": [
+    {
+     "robot": "C4",
+     "from": "Level 1/main entrance",
+     "to": "Level 4/4.S3 front (from core A)",
+     "outcome": "FAIL:NO_ROUTE"
+    }
+   ],
+   "events": [
+    {
+     "t": 0,
+     "element": "stairs:core A/*",
+     "state": "closed"
+    }
+   ],
+   "expect": {
+    "C4": {
+     "delivered": false,
+     "reason": "stair core A closed; no other way into 4.S3"
+    }
+   }
+  },
+  {
+   "id": "SC03",
+   "family": "element failure",
+   "what": "core B Level 2-3 flight closed at t = 10 s, fleet informed",
+   "missions": [
+    {
+     "robot": "C4",
+     "from": "Level 1/main entrance",
+     "to": "Level 3/3.N1 front",
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C5",
+     "from": "Level 1/main entrance",
+     "to": "Level 3/3.N1 front",
+     "outcome": "FAIL:NO_ROUTE"
+    }
+   ],
+   "events": [
+    {
+     "t": 10,
+     "element": "stairs:core B/Level 2",
+     "state": "closed"
+    }
+   ],
+   "information": "fleet",
+   "expect": {
+    "C4": {
+     "delivered": true,
+     "replans": ">= 1",
+     "route": "via core A",
+     "delay": "> 0"
+    },
+    "C5": {
+     "delivered": false,
+     "reason": "core B closed; core A risers 0.218 m > 0.20 m"
+    }
+   }
+  },
+  {
+   "id": "SC04",
+   "family": "information",
+   "what": "SC03 with onboard information",
+   "same_as": "SC03",
+   "information": "onboard",
+   "expect": {
+    "C4": {
+     "delivered": true,
+     "wasted_distance": "> SC03's",
+     "delay": "> SC03's"
+    },
+    "C5": {
+     "delivered": false,
+     "note": "stops at the vestibule (D3) before it can learn of the closure"
+    }
+   },
+   "outcomes": {
+    "C4": "FAIL:WASTED",
+    "C5": "FAIL:NO_ROUTE"
+   }
+  },
+  {
+   "id": "SC05",
+   "family": "schedules",
+   "what": "1.N2 front door closed 0-60 s; deliveries into the flat (the living room)",
+   "missions": [
+    {
+     "robot": "C1",
+     "from": "room:Level 1/entrance lobby",
+     "to": "room:Level 1/1.N2 living",
+     "outcome": "FAIL:LATE"
+    },
+    {
+     "robot": "C3",
+     "from": "room:Level 1/entrance lobby",
+     "to": "room:Level 1/1.N2 living",
+     "outcome": "PASS"
+    }
+   ],
+   "events": [
+    {
+     "t": 0,
+     "element": "door:Level 1/1.N2 front",
+     "state": "closed"
+    },
+    {
+     "t": 60,
+     "element": "door:Level 1/1.N2 front",
+     "state": "open"
+    }
+   ],
+   "expect": {
+    "C3": {
+     "delivered": true,
+     "note": "opens it: door access manual"
+    },
+    "C1": {
+     "delivered": true,
+     "arrives_after": 60,
+     "note": "waits: door access open only"
+    }
+   }
+  },
+  {
+   "id": "SC06",
+   "family": "element failure",
+   "what": "main entrance locked; every class to 1.N2",
+   "missions": "C1..C7 each from outside to Level 1/1.N2 front",
+   "events": [
+    {
+     "t": 0,
+     "element": "door:Level 1/main entrance",
+     "state": "locked"
+    }
+   ],
+   "expect": {
+    "C6": {
+     "delivered": true,
+     "via": "Level 1/rear entrance"
+    },
+    "C7": {
+     "delivered": true,
+     "via": "Level 1/rear entrance"
+    },
+    "C1..C5": {
+     "delivered": false,
+     "reason": "rear entrance step 0.18 m over the class's limit"
+    }
+   },
+   "outcomes": {
+    "C1..C5": "FAIL:NO_ROUTE",
+    "C6": "PASS",
+    "C7": "PASS"
+   }
+  },
+  {
+   "id": "SC07",
+   "family": "robot conflicts",
+   "what": "C5 and C7 head-on through the Level 2 duct pinch (0.9 m at x 24)",
+   "missions": [
+    {
+     "robot": "C5",
+     "from": "Level 2/core A",
+     "to": "Level 2/2.S1 front",
+     "start_at": 11,
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C7",
+     "from": "Level 2/2.S1 front",
+     "to": "Level 2/core A",
+     "outcome": "PASS"
+    }
+   ],
+   "events": [],
+   "expect": {
+    "overlaps": 0,
+    "deadlocks": "<= 1, resolved by pulling over",
+    "one_waits": true,
+    "note": "0.45 + 0.41 m bodies + margins > 0.9 m: they can't pass side by side"
+   }
+  },
+  {
+   "id": "SC08",
+   "family": "robot conflicts",
+   "what": "C6 inside the Level 3 dead-end store, C7 arriving",
+   "missions": [
+    {
+     "robot": "C6",
+     "from": "Level 3/store passage",
+     "to": "Level 3/corridor",
+     "start_at": 5,
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C7",
+     "from": "Level 3/corridor",
+     "to": "Level 3/store passage",
+     "outcome": "PASS"
+    }
+   ],
+   "events": [],
+   "expect": {
+    "overlaps": 0,
+    "deadlocks": 0,
+    "note": "C7 waits at the store door until C6 is out"
+   }
+  },
+  {
+   "id": "SC09",
+   "family": "robot conflicts",
+   "what": "three C4s to the same front door, 15 s handover each",
+   "missions": [
+    {
+     "robot": "C4",
+     "from": "Level 1/main entrance",
+     "to": "Level 2/2.N2 front",
+     "start_at": 0,
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C4",
+     "from": "Level 1/main entrance",
+     "to": "Level 2/2.N2 front",
+     "start_at": 2,
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C4",
+     "from": "Level 1/main entrance",
+     "to": "Level 2/2.N2 front",
+     "start_at": 4,
+     "outcome": "PASS"
+    }
+   ],
+   "events": [],
+   "expect": {
+    "delivered": 3,
+    "waits": "rising: 2nd > 1st, 3rd > 2nd"
+   },
+   "dwell": 15.0
+  },
+  {
+   "id": "SC10",
+   "family": "areas",
+   "what": "Level 1 corridor slow (wet floor), 0-120 s",
+   "missions": [
+    {
+     "robot": "C1",
+     "from": "Level 1/main entrance",
+     "to": "Level 1/1.N1 front",
+     "outcome": "PASS"
+    }
+   ],
+   "events": [
+    {
+     "t": 0,
+     "area": "room:Level 1/corridor",
+     "state": "slow",
+     "factor": 0.5
+    },
+    {
+     "t": 120,
+     "area": "room:Level 1/corridor",
+     "state": "normal"
+    }
+   ],
+   "expect": {
+    "C1": {
+     "delivered": true,
+     "replans": 0,
+     "delay": "about the corridor distance walked / speed"
+    }
+   }
+  },
+  {
+   "id": "SC11",
+   "family": "areas",
+   "what": "a cart (0.8 x 1.0 m) left in the Level 1 corridor at x 10",
+   "missions": "C1..C7 each from Level 1/main entrance to Level 1/1.N1 front",
+   "events": [
+    {
+     "t": 0,
+     "obstacle": {
+      "storey": "Level 1",
+      "box": [
+       10.0,
+       5.7,
+       11.0,
+       6.5
+      ]
+     }
+    }
+   ],
+   "expect": {
+    "C4": {
+     "delivered": true,
+     "note": "0.6 m left: clearance 0.255-0.28 m fits"
+    },
+    "C6..C7": {
+     "delivered": true,
+     "note": "0.6 m left: clearance 0.255-0.28 m fits"
+    },
+    "C5": {
+     "delivered": false,
+     "reason": "stops at the vestibule (D3: 0.90 m between its doors)"
+    },
+    "C1..C3": {
+     "delivered": false,
+     "reason": "0.6 m left beside the cart; clearance 0.305-0.335 m"
+    }
+   },
+   "outcomes": {
+    "C1..C3": "FAIL:NO_ROUTE",
+    "C4": "PASS",
+    "C5": "FAIL:NO_ROUTE",
+    "C6..C7": "PASS"
+   }
+  },
+  {
+   "id": "SC12",
+   "family": "people",
+   "what": "two people walking along the Level 1 corridor",
+   "missions": [
+    {
+     "robot": "C1",
+     "from": "Level 1/main entrance",
+     "to": "Level 1/1.N1 front",
+     "outcome": "PASS"
+    }
+   ],
+   "people": [
+    {
+     "from": "Level 1/corridor@x=5",
+     "to": "Level 1/corridor@x=31",
+     "start_at": 0
+    },
+    {
+     "from": "Level 1/corridor@x=31",
+     "to": "Level 1/corridor@x=5",
+     "start_at": 3
+    }
+   ],
+   "expect": {
+    "C1": {
+     "delivered": true,
+     "encounters": ">= 1",
+     "near_misses": 0
+    }
+   }
+  },
+  {
+   "id": "SC13",
+   "family": "people",
+   "what": "a person standing at the Level 2 pinch; C7 passing",
+   "missions": [
+    {
+     "robot": "C7",
+     "from": "Level 2/2.S1 front",
+     "to": "Level 2/core A",
+     "outcome": "FAIL:LATE"
+    }
+   ],
+   "people": [
+    {
+     "at": "Level 2/corridor@x=24.3",
+     "from_t": 0,
+     "to_t": 60
+    }
+   ],
+   "expect": {
+    "C7": {
+     "delivered": true,
+     "waits": ">= 30",
+     "note": "robot + person (0.6 m) don't fit 0.9 m"
+    }
+   }
+  },
+  {
+   "id": "SC14",
+   "family": "sweep",
+   "what": "every stair flight and entrance closed in turn",
+   "sweep": [
+    "stairs:*",
+    "entrance:*"
+   ],
+   "expect": {
+    "single_points_of_failure": {
+     "stairs:core A/Level 3": {
+      "C4": [
+       "4.S3"
+      ]
+     },
+     "door:Level 1/main entrance": {
+      "C1..C5": "every flat"
+     }
+    }
+   }
+  },
+  {
+   "id": "SC15",
+   "family": "element failure",
+   "what": "lift out of service; C2 to 3.S1",
+   "missions": [
+    {
+     "robot": "C2",
+     "from": "room:Level 1/entrance lobby",
+     "to": "Level 3/3.S1 front",
+     "outcome": "FAIL:NO_ROUTE"
+    }
+   ],
+   "events": [
+    {
+     "t": 0,
+     "element": "lift",
+     "state": "out of service"
+    }
+   ],
+   "expect": {
+    "C2": {
+     "delivered": false,
+     "reason": "lift out of service; C2 doesn't climb"
+    }
+   }
+  },
+  {
+   "id": "SC16",
+   "family": "robot conflicts",
+   "what": "two C2s calling the lift (capacity 1)",
+   "missions": [
+    {
+     "robot": "C2",
+     "from": "room:Level 1/entrance lobby",
+     "to": "Level 3/3.S1 front",
+     "start_at": 0,
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C2",
+     "from": "room:Level 1/entrance lobby",
+     "to": "Level 4/4.S2 front",
+     "start_at": 1,
+     "outcome": "PASS"
+    }
+   ],
+   "lift": {
+    "capacity": 1,
+    "speed": 1.0,
+    "door_time": 3.0,
+    "policy": "first come first served"
+   },
+   "expect": {
+    "delivered": 2,
+    "lift_waits": "rising: the second waits a round trip"
+   }
+  },
+  {
+   "id": "SC17",
+   "family": "what-if",
+   "what": "what-if: lift 1 out of service, a lift added in core B (BIM2Bot's 'lift in each stair core')",
+   "change": {
+    "add_lift": "core B",
+    "serves": [
+     "Level 1",
+     "Level 2",
+     "Level 3",
+     "Level 4"
+    ]
+   },
+   "expect": {
+    "C2": {
+     "delivered": true
+    },
+    "C3": {
+     "delivered": true
+    }
+   },
+   "events": [
+    {
+     "t": 0,
+     "element": "lift:lift 1",
+     "state": "out of service"
+    }
+   ],
+   "missions": [
+    {
+     "robot": "C2",
+     "from": "room:Level 1/entrance lobby",
+     "to": "Level 3/3.S1 front",
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C3",
+     "from": "room:Level 1/entrance lobby",
+     "to": "Level 4/4.S1 front",
+     "start_at": 2,
+     "outcome": "PASS"
+    }
+   ]
+  },
+  {
+   "id": "SC18",
+   "family": "fleet",
+   "what": "one robot per class, 5 random reachable flats each, seeds 1-10",
+   "fleet": {
+    "per_class": 1,
+    "deliveries": 5,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "expect": {
+    "overlaps": 0,
+    "hotspots": "the Level 2 pinch and the Level 1 vestibule among the top 5",
+    "report": "mean, deviation and range per class; a CSV of every run"
+   },
+   "outcomes": {
+    "all": "PASS"
+   }
+  },
+  {
+   "id": "SC19",
+   "family": "baseline lift",
+   "what": "the lift working: C2 and C3 to Level 3, C1 too",
+   "missions": [
+    {
+     "robot": "C2",
+     "from": "room:Level 1/entrance lobby",
+     "to": "Level 3/3.S1 front",
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C3",
+     "from": "room:Level 1/entrance lobby",
+     "to": "Level 3/3.S2 front",
+     "start_at": 3,
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C1",
+     "from": "Level 1/main entrance",
+     "to": "Level 3/3.S1 front",
+     "outcome": "FAIL:NO_ROUTE"
+    }
+   ],
+   "events": [],
+   "expect": {
+    "C2": {
+     "delivered": true,
+     "lift_rides": ">= 1"
+    },
+    "C3": {
+     "delivered": true,
+     "lift_rides": ">= 1"
+    },
+    "C1": {
+     "delivered": false,
+     "reason": "C1 can't call a lift"
+    }
+   }
+  },
+  {
+   "id": "SC20",
+   "family": "robot conflicts",
+   "what": "turning: C4-C7 into the Level 3 dead-end store (1.0 m) and back out",
+   "missions": [
+    {
+     "robot": "C4",
+     "from": "Level 3/corridor@x=20",
+     "to": [
+      "room:Level 3/store passage",
+      "Level 3/corridor@x=20"
+     ],
+     "start_at": 0,
+     "outcome": "FAIL:NO_TURN"
+    },
+    {
+     "robot": "C5",
+     "from": "Level 3/corridor@x=20",
+     "to": [
+      "room:Level 3/store passage",
+      "Level 3/corridor@x=20"
+     ],
+     "start_at": 40,
+     "outcome": "FAIL:NO_TURN"
+    },
+    {
+     "robot": "C6",
+     "from": "Level 3/corridor@x=20",
+     "to": [
+      "room:Level 3/store passage",
+      "Level 3/corridor@x=20"
+     ],
+     "start_at": 80,
+     "outcome": "PASS"
+    },
+    {
+     "robot": "C7",
+     "from": "Level 3/corridor@x=20",
+     "to": [
+      "room:Level 3/store passage",
+      "Level 3/corridor@x=20"
+     ],
+     "start_at": 120,
+     "outcome": "PASS"
+    }
+   ],
+   "events": [],
+   "expect": {
+    "note": "as 06d's P2 at EC07: C4 needs 1.03 m and C5 1.09 m to turn; C6 (0.61) and C7 (0.91) turn in 1.0 m"
+   }
+  }
+ ],
+ "outcomes_note": "Each robot's outcome (O3 \u00a74): PASS if it delivers within the time limit, never overlaps another body, has no near miss, arrives within late_factor x its undisturbed time or less than late_grace s late, walks no more than max_wasted m it didn't need, and waits no more than max_wait s in all. Otherwise FAIL with the first mode hit, in this order: NO_ROUTE, TIMEOUT, COLLISION, NEAR_MISS, LATE, WASTED, STUCK. Each mission's 'outcome' (or the scenario's 'outcomes' by class) is the prediction, written before the run."
+}

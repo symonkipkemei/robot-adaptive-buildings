@@ -1,0 +1,302 @@
+{
+ "version": "1.0",
+ "date": "2026-11-13",
+ "framework": "O2 building features v1.15",
+ "rules": [
+  {
+   "id": "D1",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 1
+  },
+  {
+   "id": "D2",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 2
+  },
+  {
+   "id": "D3",
+   "enabled": true,
+   "unit": "m",
+   "note": "swing: the larger door's overall width, since its swing direction isn't modelled",
+   "validated": null,
+   "order": 3
+  },
+  {
+   "id": "D4",
+   "enabled": true,
+   "unit": "m",
+   "note": "needs door handing (OperationType SINGLE_SWING_LEFT/RIGHT) and latch-side wall geometry",
+   "validated": null,
+   "order": 4
+  },
+  {
+   "id": "D6",
+   "enabled": true,
+   "unit": "N",
+   "validated": null,
+   "order": 7
+  },
+  {
+   "id": "D7",
+   "enabled": true,
+   "unit": "s",
+   "validated": null,
+   "order": 8
+  },
+  {
+   "id": "P1",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 11
+  },
+  {
+   "id": "P3",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 18
+  },
+  {
+   "id": "P4",
+   "enabled": true,
+   "unit": "m",
+   "note": "a level change of 6 mm or less (RFA's floor tolerance) is not counted as a step",
+   "validated": null,
+   "order": 19
+  },
+  {
+   "id": "P5",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 21
+  },
+  {
+   "id": "P6",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 22
+  },
+  {
+   "id": "S1",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 24
+  },
+  {
+   "id": "S2",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 25
+  },
+  {
+   "id": "S3",
+   "enabled": true,
+   "validated": null,
+   "order": 26
+  },
+  {
+   "id": "S4",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 27
+  },
+  {
+   "id": "S5",
+   "enabled": true,
+   "validated": null,
+   "order": 28
+  },
+  {
+   "id": "S6",
+   "enabled": true,
+   "validated": null,
+   "order": 29
+  },
+  {
+   "id": "S7",
+   "enabled": true,
+   "note": "ICC on IBC 1011.6: a door may not reduce the landing below half its width",
+   "validated": null,
+   "order": 31
+  },
+  {
+   "id": "M1",
+   "enabled": true,
+   "unit": "slope",
+   "validated": null,
+   "order": 32
+  },
+  {
+   "id": "M2",
+   "enabled": true,
+   "unit": "slope",
+   "note": "slopes of 1:48 (2%) or less are drainage falls, not counted",
+   "validated": null,
+   "order": 33
+  },
+  {
+   "id": "L3",
+   "enabled": true,
+   "unit": "m",
+   "note": "the clear square in front of the lift door, side given",
+   "validated": null,
+   "order": 37
+  },
+  {
+   "id": "L4",
+   "enabled": true,
+   "unit": "m x m",
+   "validated": null,
+   "order": 38
+  },
+  {
+   "id": "L5",
+   "enabled": true,
+   "unit": "mm",
+   "validated": null,
+   "order": 39
+  },
+  {
+   "id": "L7",
+   "enabled": true,
+   "unit": "share",
+   "validated": null,
+   "order": 41
+  },
+  {
+   "id": "L8",
+   "enabled": true,
+   "validated": null,
+   "order": 42
+  },
+  {
+   "id": "L9",
+   "enabled": true,
+   "validated": null,
+   "order": 43
+  },
+  {
+   "id": "E2",
+   "enabled": true,
+   "validated": null,
+   "order": 48
+  },
+  {
+   "id": "E3",
+   "enabled": true,
+   "validated": null,
+   "order": 49
+  },
+  {
+   "id": "E4",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 51
+  },
+  {
+   "id": "F1",
+   "enabled": true,
+   "validated": null,
+   "order": 53
+  },
+  {
+   "id": "F2",
+   "enabled": true,
+   "unit": "mm",
+   "validated": null,
+   "order": 54
+  },
+  {
+   "id": "F3",
+   "enabled": true,
+   "validated": null,
+   "order": 55
+  },
+  {
+   "id": "F4",
+   "enabled": true,
+   "validated": null,
+   "order": 56
+  },
+  {
+   "id": "F5",
+   "enabled": true,
+   "validated": null,
+   "order": 57
+  },
+  {
+   "id": "W1",
+   "enabled": true,
+   "validated": null,
+   "order": 58
+  },
+  {
+   "id": "W2",
+   "enabled": true,
+   "validated": null,
+   "order": 60
+  },
+  {
+   "id": "V1",
+   "enabled": true,
+   "validated": null,
+   "order": 61
+  },
+  {
+   "id": "V2",
+   "enabled": true,
+   "validated": null,
+   "order": 62
+  },
+  {
+   "id": "V3",
+   "enabled": true,
+   "validated": null,
+   "order": 63
+  },
+  {
+   "id": "V4",
+   "enabled": true,
+   "validated": null,
+   "order": 64
+  },
+  {
+   "id": "V5",
+   "enabled": true,
+   "validated": null,
+   "order": 65
+  },
+  {
+   "id": "V6",
+   "enabled": true,
+   "validated": null,
+   "order": 66
+  },
+  {
+   "id": "D5",
+   "enabled": true,
+   "unit": null,
+   "validated": null,
+   "order": 5
+  },
+  {
+   "id": "P2",
+   "enabled": true,
+   "unit": "m",
+   "validated": null,
+   "order": 15
+  }
+ ],
+ "note": "Run settings for the building features only (2026-11-15): enabled, order, unit, validated. Network features (evaluation network in O2: routes and interaction) are checked apart, never here. Fit is O2's rule applied to each robot class's values (00); compliance was removed, to come back through the robot classes."
+}
